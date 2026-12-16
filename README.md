@@ -1,488 +1,813 @@
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
-<title>Тесты — Неотложная помощь</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Тесты 348 — Сестринское дело</title>
 <style>
-:root{--bg:#f4f6fa;--card:#fff;--text:#1a1a1a;--muted:#6b7280;--primary:#4f46e5;--primary-2:#6366f1;--green:#10b981;--green-bg:#d1fae5;--red:#ef4444;--red-bg:#fee2e2;--border:#e5e7eb;--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04)}
-@media (prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;--green-bg:#064e3b;--red-bg:#7f1d1d;--shadow:0 1px 3px rgba(0,0,0,.3)}}
+:root{
+  --primary:#4db6a0;--primary-2:#6ecbb5;--primary-dark:#2e7d6b;
+  --green:#3a9683;--green-bg:#d9f2ea;--red:#d96b5a;--red-bg:#fce4de;
+  --yellow:#e09b4a;--yellow-bg:#fff3e0;--border:#dce7e3;
+  --text:#1f2d28;--muted:#5f7169;
+  --shadow:0 4px 16px rgba(0,0,0,.22);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;margin:0;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+body{
+  font-family:-apple-system,"Segoe UI",Roboto,sans-serif;
+  margin:0;color:#fff;line-height:1.5;min-height:100vh;
+  background-color:#1f2a26;
+  background-image:url('https://img-20261215-002619-31.diskovod.online/api/publications/cmxno19ln4j99xxikwkohkwf5/view?fileId=cmxno19ln4j9axxik7zuj2di1&v=1797276519131');
+  background-size:cover;background-position:center;
+  background-repeat:no-repeat;background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;
+  background:linear-gradient(180deg,rgba(12,22,18,.78) 0%,rgba(12,22,18,.66) 45%,rgba(12,22,18,.80) 100%);
+  z-index:-1;pointer-events:none;
+}
 .screen{display:none;padding:16px;max-width:720px;margin:0 auto;padding-bottom:40px}
 .screen.active{display:block;animation:fade .25s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-h1{font-size:22px;margin:0 0 6px;font-weight:700}
-h2{font-size:17px;margin:20px 0 10px;font-weight:600}
-.sub{color:var(--muted);font-size:13px;margin-bottom:18px}
-button{font-family:inherit;font-size:16px;padding:14px 18px;border:none;border-radius:12px;background:var(--primary);color:#fff;width:100%;margin:6px 0;cursor:pointer;font-weight:600;transition:transform .15s,opacity .15s}
-button:active{transform:scale(.98);opacity:.9}
-button.sec{background:var(--card);color:var(--primary);border:1.5px solid var(--primary)}
-button.warn{background:#f59e0b}
-button.danger{background:var(--red)}
-button:disabled{background:var(--muted);opacity:.5}
-.card{background:var(--card);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
-.progress-wrap{height:8px;background:var(--border);border-radius:4px;overflow:hidden;margin:12px 0}
-.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-2));transition:width .3s;width:0}
-.progress-fill.good{background:linear-gradient(90deg,#10b981,#34d399)}
-.progress-fill.bad{background:linear-gradient(90deg,#ef4444,#f87171)}
-.q-number{font-size:12px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
-.q-text{font-size:17px;font-weight:600;margin-bottom:14px;line-height:1.4}
-.answer{display:flex;align-items:flex-start;padding:12px 14px;margin:8px 0;border-radius:12px;background:var(--bg);border:2px solid transparent;cursor:pointer;font-size:15px;transition:all .2s}
+h1{font-size:22px;margin:0 0 6px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+h2{font-size:17px;margin:20px 0 10px;font-weight:700;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.sub{color:rgba(255,255,255,.9);font-size:13px;margin-bottom:18px;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+button{
+  font-family:inherit;font-size:16px;padding:14px 18px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,var(--primary) 0%,var(--primary-2) 100%);
+  color:#fff;width:100%;margin:6px 0;cursor:pointer;font-weight:700;
+  transition:transform .15s,box-shadow .15s;
+  box-shadow:0 4px 14px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.15) inset;
+  text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+button:active{transform:scale(.98)}
+button.sec{background:rgba(255,255,255,.96);color:var(--primary-dark);border:1.5px solid var(--primary);box-shadow:0 4px 14px rgba(0,0,0,.25);text-shadow:none}
+button.warn{background:linear-gradient(135deg,#f0a95c 0%,#f7c98f 100%);color:#3a2a12;text-shadow:none}
+button.danger{background:linear-gradient(135deg,#e57866 0%,#f09a8c 100%)}
+button:disabled{background:#8fa39c;color:#e8f0ed;opacity:.75;cursor:not-allowed;box-shadow:none}
+.card{background:#ffffff;color:var(--text);border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 8px 28px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.6)}
+.progress-wrap{height:10px;background:rgba(255,255,255,.28);border-radius:5px;overflow:hidden;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--primary-2));transition:width .4s ease;width:0;border-radius:5px}
+.q-number{font-size:12px;color:var(--primary-dark);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;font-weight:800}
+.q-text{font-size:17px;font-weight:800;margin-bottom:14px;line-height:1.45;color:var(--text)}
+.answer{display:flex;align-items:flex-start;padding:14px 16px;margin:8px 0;border-radius:14px;background:#f2faf7;border:2px solid #e3efe9;cursor:pointer;font-size:15px;color:var(--text);transition:all .2s;font-weight:500}
+.answer:active{background:#e6f5ef}
 .answer input{margin-right:12px;margin-top:2px;transform:scale(1.3);flex-shrink:0;accent-color:var(--primary)}
-.answer.correct{background:var(--green-bg);border-color:var(--green)}
-.answer.wrong{background:var(--red-bg);border-color:var(--red)}
+.answer.correct{background:var(--green-bg);border-color:var(--green);box-shadow:0 2px 10px rgba(58,150,131,.25)}
+.answer.wrong{background:var(--red-bg);border-color:var(--red);box-shadow:0 2px 10px rgba(217,107,90,.25)}
+.answer.hint{background:var(--yellow-bg);border-color:var(--yellow);box-shadow:0 2px 10px rgba(224,155,74,.3)}
 .answer.disabled{pointer-events:none}
-.stats-bar{display:flex;gap:8px;margin:14px 0;font-size:14px;font-weight:600}
-.stats-bar>div{flex:1;text-align:center;padding:10px 6px;border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
-.stat-ok{color:var(--green)}
-.stat-err{color:var(--red)}
-.stat-pct{color:var(--primary)}
-.big-percent{font-size:28px;font-weight:700;text-align:center;margin:10px 0 0}
-.grade{text-align:center;font-size:17px;font-weight:600;margin-bottom:16px}
-.grade.excellent{color:var(--green)}
-.grade.good{color:#f59e0b}
-.grade.bad{color:var(--red)}
-.theme-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.stats-bar{display:flex;gap:10px;margin:14px 0;font-size:14px;font-weight:800}
+.stats-bar>div{flex:1;text-align:center;padding:12px 6px;border-radius:14px;background:#ffffff;color:var(--text);box-shadow:0 6px 20px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.6)}
+.stat-ok{color:var(--green)}.stat-err{color:var(--red)}.stat-pct{color:var(--primary-dark)}
+.grade{text-align:center;font-size:17px;font-weight:800;margin-bottom:16px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.grade.excellent{color:#8fe3c9}.grade.good{color:#ffd08a}.grade.bad{color:#ff9c8c}
+.theme-row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;color:var(--text)}
 .theme-row:last-child{border-bottom:none}
 .theme-name{flex:1;padding-right:10px}
-.theme-pct{font-weight:600}
-.theme-pct.good{color:var(--green)}
-.theme-pct.mid{color:#f59e0b}
-.theme-pct.bad{color:var(--red)}
-.error-item{padding:12px;border-left:4px solid var(--red);background:var(--card);border-radius:8px;margin-bottom:10px;font-size:14px;box-shadow:var(--shadow)}
-.error-q{font-weight:600;margin-bottom:6px}
-.error-wrong{color:var(--red);margin:4px 0}
-.error-right{color:var(--green);font-weight:600}
-.editor-item{padding:12px;background:var(--card);border-radius:10px;margin-bottom:10px;font-size:14px;box-shadow:var(--shadow)}
-.editor-q{font-weight:600;margin-bottom:8px}
-.editor-answers label{display:block;padding:8px;margin:4px 0;background:var(--bg);border-radius:8px;cursor:pointer}
+.theme-pct{font-weight:800}
+.theme-pct.good{color:var(--green)}.theme-pct.mid{color:#c9862f}.theme-pct.bad{color:var(--red)}
+.error-item{padding:14px;border-left:4px solid var(--red);background:#fff;color:var(--text);border-radius:12px;margin-bottom:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.error-q{font-weight:800;margin-bottom:6px}
+.error-wrong{color:var(--red);margin:4px 0;font-weight:600}
+.error-right{color:var(--green);font-weight:800}
+.editor-item{padding:14px;background:#fff;color:var(--text);border-radius:14px;margin-bottom:10px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.editor-q{font-weight:800;margin-bottom:8px}
+.editor-answers label{display:block;padding:9px 10px;margin:4px 0;background:#f2faf7;border-radius:10px;cursor:pointer;color:var(--text)}
 .editor-answers input{margin-right:8px;accent-color:var(--primary)}
-select{font-family:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid var(--border);width:100%;background:var(--card);color:var(--text);margin-bottom:10px}
-.back-link{display:inline-block;color:var(--primary);font-size:15px;margin-bottom:10px;cursor:pointer;font-weight:600}
+select{font-family:inherit;font-size:16px;padding:13px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);width:100%;background:#fff;color:var(--text);margin-bottom:10px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-weight:600}
+.back-link{display:inline-block;color:#fff;font-size:15px;margin-bottom:10px;cursor:pointer;font-weight:700;text-shadow:0 1px 5px rgba(0,0,0,.7)}
 .circle-wrap{display:flex;justify-content:center;margin:10px 0}
-svg.circle{width:140px;height:140px;transform:rotate(-90deg)}
+svg.circle{width:140px;height:140px;transform:rotate(-90deg);filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
 svg.circle circle{fill:none;stroke-width:12;stroke-linecap:round}
-svg.circle .bg{stroke:var(--border)}
+svg.circle .bg{stroke:rgba(255,255,255,.3)}
 svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
-.circle-text{text-align:center;margin-top:-85px;margin-bottom:40px;font-size:30px;font-weight:700}
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.circle-text{text-align:center;margin-top:-85px;margin-bottom:40px;font-size:30px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.7)}
+.modal-overlay{position:fixed;inset:0;background:rgba(10,20,16,.6);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
 .modal-overlay.show{display:flex}
-.modal{background:var(--card);border-radius:16px;padding:20px;max-width:400px;width:100%}
+.modal{background:#fff;color:var(--text);border-radius:20px;padding:22px;max-width:400px;width:100%;box-shadow:0 14px 50px rgba(0,0,0,.5);animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 .modal p{margin:0 0 16px;font-size:15px}
-.search-box{width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text);font-size:15px;margin-bottom:10px;font-family:inherit}
+.search-box{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:#fff;color:var(--text);font-size:15px;margin-bottom:10px;font-family:inherit;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.search-box:focus{outline:none;border-color:var(--primary)}
+.history-item{padding:14px;background:#fff;color:var(--text);border-radius:14px;margin-bottom:10px;box-shadow:0 6px 20px rgba(0,0,0,.28);cursor:pointer;transition:transform .15s}
+.history-item:active{transform:scale(.98)}
+.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.history-pct{font-size:20px;font-weight:800}
+.history-meta{font-size:12px;color:var(--muted)}
+.history-badge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:11px;font-weight:800;background:#eef8f4;color:var(--primary-dark);margin-right:4px}
+.hint-btn{background:linear-gradient(135deg,#f0a95c 0%,#f7c98f 100%);color:#3a2a12;text-shadow:none;margin-top:4px}
+.explain-box{background:#fff3e0;color:#4a3210;border-left:4px solid #e09b4a;padding:12px 14px;border-radius:10px;font-size:14px;margin-top:10px;line-height:1.45;font-weight:500}
+#questionCard{background:#ffffff !important;color:#1f2d28 !important;box-shadow:0 8px 28px rgba(0,0,0,.35) !important;border:1px solid rgba(255,255,255,.6) !important}
+#questionCard .q-text{color:#1f2d28 !important;font-weight:800 !important;text-shadow:none !important}
+#questionCard .q-number{color:#2e7d6b !important;text-shadow:none !important}
+#questionCard .answer{color:#1f2d28 !important}
+#home h1,#home h2{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75)}
+#home .sub{color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.algo-step{background:#fff;color:var(--text);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:flex-start}
+.algo-num{flex-shrink:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#4db6a0,#6ecbb5);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.algo-text{flex:1;font-size:15px;line-height:1.45}
+.algo-text.blur{filter:blur(5px);user-select:none;cursor:pointer}
+.algo-video{width:100%;border-radius:14px;overflow:hidden;margin-bottom:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);background:#000}
+.algo-video iframe,.algo-video video{width:100%;display:block;border:0;aspect-ratio:16/9}
+.algo-controls{display:flex;gap:10px;margin-bottom:14px}
+.algo-controls button{margin:0}
 </style>
 </head>
 <body>
-<div class="modal-overlay" id="modal"><div class="modal"><p id="modalText"></p><button onclick="closeModal()" id="modalOk">ОК</button></div></div>
+
 <div id="home" class="screen active">
-<h1>📋 Тесты — Неотложная помощь</h1>
-<div class="sub">Основы реанимации · ССС · Аллергозы · Хирургия · Терминальные состояния</div>
-<div class="card" id="dashboard"></div>
-<h2>Начать тест</h2>
-<select id="themeSelect"></select>
-<button onclick="startTest()">▶ Начать</button>
-<button class="warn" id="resumeBtn" onclick="resumeSession()" style="display:none">⏵ Продолжить (<span id="resumeCount">0</span>)</button>
-<button class="sec" id="repeatBtn" onclick="repeatErrors()" style="display:none">🔁 Повторить ошибки (<span id="errCount">0</span>)</button>
-<h2>Настройки</h2>
-<button class="sec" onclick="showScreen('editor')">✏️ Редактор ответов</button>
-<button class="sec" onclick="toggleShuffle()" id="shuffleBtn">🔀 Перемешать: выкл</button>
-<button class="danger" onclick="resetAll()">🗑 Сбросить всё</button>
+  <h1>📋 Тесты — Сестринское дело</h1>
+  <div class="sub">Итоговая аттестация · <span id="totalCount"></span> вопросов</div>
+  <div id="sessionsWrap" style="display:none">
+    <h2>⏸ Незавершённые тесты</h2>
+    <div id="sessionsList"></div>
+  </div>
+  <select id="themeSelect"></select>
+  <button onclick="startTest()">▶ Начать тест</button>
+  <button id="repeatBtn" class="sec" style="display:none" onclick="repeatErrors()">🔁 Повторить ошибки (<span id="errCount"></span>)</button>
+  <h2>Настройки</h2>
+  <button class="sec" onclick="showScreen('editor')">✏️ Редактор ответов</button>
+  <button class="sec" onclick="showScreen('history')">📊 История результатов</button>
+  <button class="sec" onclick="showScreen('algos')">📚 Алгоритмы (заучивание)</button>
+  <button class="sec" id="shuffleBtn" onclick="toggleShuffle()">🔀 Перемешать: выкл</button>
+  <button class="danger" onclick="resetAll()">🗑 Сбросить всё</button>
 </div>
+
 <div id="quiz" class="screen">
-<span class="back-link" onclick="confirmExit()">← Выйти</span>
-<div class="progress-wrap"><div class="progress-fill" id="progFill"></div></div>
-<div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted)"><span id="progText">Вопрос 0 из 0</span><span id="timer">00:00</span></div>
-<div class="card" id="questionCard" style="margin-top:12px"><div class="q-number" id="qTheme"></div><div class="q-text" id="qText"></div><div id="answersWrap"></div></div>
-<div class="stats-bar"><div>✅ <span class="stat-ok" id="okCount">0</span></div><div>❌ <span class="stat-err" id="errCount2">0</span></div><div>📊 <span class="stat-pct" id="pctCount">0%</span></div></div>
-<button id="nextBtn" onclick="nextQuestion()" disabled>Дальше →</button>
+  <div class="back-link" onclick="confirmExit()">← Выйти</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <div id="progText" style="font-size:13px;color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)">Вопрос 1 из 1</div>
+    <div id="timer" style="font-size:14px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)">00:00</div>
+  </div>
+  <div class="progress-wrap"><div class="progress-fill" id="progFill"></div></div>
+  <div class="stats-bar">
+    <div>✅ <span id="okCount" class="stat-ok">0</span></div>
+    <div>❌ <span id="errCount2" class="stat-err">0</span></div>
+    <div>📊 <span id="pctCount" class="stat-pct">0%</span></div>
+  </div>
+  <div class="card" id="questionCard">
+    <div class="q-number" id="qTheme"></div>
+    <div class="q-text" id="qText"></div>
+    <div id="answersWrap"></div>
+    <div id="explainWrap"></div>
+  </div>
+  <button class="hint-btn" id="hintBtn" onclick="useHint()">💡 Подсказать ответ</button>
+  <button id="nextBtn" onclick="nextQuestion()" disabled>Дальше →</button>
 </div>
+
 <div id="results" class="screen">
-<h1>Результат</h1>
-<div class="card">
-<div class="circle-wrap"><svg class="circle" viewBox="0 0 140 140"><circle class="bg" cx="70" cy="70" r="60"></circle><circle class="fg" cx="70" cy="70" r="60" id="circleFg" stroke-dasharray="377" stroke-dashoffset="377"></circle></svg></div>
-<div class="circle-text" id="resPercent">0%</div>
-<div class="grade" id="resGrade"></div>
-<div class="stats-bar"><div>✅ <span class="stat-ok" id="resOk">0</span></div><div>❌ <span class="stat-err" id="resErr">0</span></div><div>⏱ <span id="resTime">0:00</span></div></div>
+  <h1>Результат</h1>
+  <div class="circle-wrap"><svg class="circle"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" id="circleFg" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377"/></svg></div>
+  <div class="circle-text" id="resPercent">0%</div>
+  <div class="grade" id="resGrade"></div>
+  <div class="stats-bar">
+    <div>✅ <span id="resOk" class="stat-ok">0</span></div>
+    <div>❌ <span id="resErr" class="stat-err">0</span></div>
+    <div>⏱ <span id="resTime" style="color:var(--primary-dark)">0:00</span></div>
+  </div>
+  <h2>По темам</h2>
+  <div class="card" id="themeStats"></div>
+  <h2>Ошибки</h2>
+  <div id="errorsList"></div>
+  <button id="repeatResBtn" class="warn" onclick="repeatErrorsFromResult()">🔁 Повторить только ошибки</button>
+  <button class="sec" onclick="shareResult()">📤 Поделиться результатом</button>
+  <button class="sec" onclick="showScreen('home')">🏠 На главную</button>
 </div>
-<h2>По темам</h2><div class="card" id="themeStats"></div>
-<h2>Ошибки</h2><div id="errorsList"></div>
-<button class="warn" id="repeatResBtn" onclick="repeatErrors()">🔁 Повторить только ошибки</button>
-<button class="sec" onclick="shareResult()">📤 Поделиться результатом</button>
-<button onclick="showScreen('home')">🏠 На главную</button>
+
+<div id="history" class="screen">
+  <div class="back-link" onclick="showScreen('home')">← Назад</div>
+  <h1>📊 История результатов</h1>
+  <div class="sub">Все твои прохождения тестов</div>
+  <div id="historyList"></div>
+  <button class="sec" onclick="clearHistory()">🗑 Очистить историю</button>
 </div>
+
+<div id="historyDetail" class="screen">
+  <div class="back-link" onclick="showScreen('history')">← Назад к истории</div>
+  <div id="historyDetailContent"></div>
+</div>
+
 <div id="editor" class="screen">
-<span class="back-link" onclick="showScreen('home')">← Назад</span>
-<h1>✏️ Редактор ответов</h1>
-<div class="sub">Отметь правильный вариант — сохранится автоматически</div>
-<select id="editorTheme" onchange="renderEditor()"></select>
-<input class="search-box" id="editorSearch" placeholder="🔍 Поиск..." oninput="renderEditor()">
-<div id="editorList"></div>
+  <div class="back-link" onclick="showScreen('home')">← Назад</div>
+  <h1>✏️ Редактор ответов</h1>
+  <div class="sub">Отметь правильный вариант — сохранится автоматически</div>
+  <select id="editorTheme" onchange="renderEditor()"></select>
+  <input class="search-box" id="editorSearch" placeholder="🔍 Поиск по вопросу..." oninput="renderEditor()">
+  <div id="editorList"></div>
 </div>
+
+<div id="algos" class="screen">
+  <div class="back-link" onclick="showScreen('home')">← Назад</div>
+  <h1>📚 Алгоритмы</h1>
+  <div class="sub">Заучивание по шагам + видео</div>
+  <select id="algoSelect" onchange="renderAlgo()"></select>
+  <div id="algoContent"></div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <p id="modalText"></p>
+    <button id="modalOk" onclick="closeModal()">ОК</button>
+  </div>
+</div>
+
 <script>
 const RAW=[
-{t:"Реанимация",q:"Признак желудочного кровотечения:",a:["рвота в виде кофейной гущи","изжога","отрыжка","рвота пищей, съеденной накануне"],c:0},
-{t:"Реанимация",q:"Признак комы:",a:["отсутствие сознания","спутанность сознания","сохранность сухожильных рефлексов","сохранение реакции на болевое воздействие"],c:0},
-{t:"Реанимация",q:"Признаки клинической смерти:",a:["спутанность сознания","заторможенность","помутнение роговицы","потеря сознания, отсутствие дыхания и отсутствие пульса на сонной артерии"],c:3},
-{t:"Реанимация",q:"Для клинической смерти не характерно:",a:["отсутствие самостоятельного дыхания","неадекватное дыхание","отсутствие пульса на сонной артерии","отсутствие сознания"],c:1},
-{t:"Реанимация",q:"Частотой дыхательных движений (ЧДД) называется:",a:["чередование вдоха и выдоха","количество циклов вдох-выдох за 1 минуту","количество выдохов за 1 минуту","количество вдохов за 1 минуту"],c:1},
-{t:"Реанимация",q:"Количество дыхательных движений меньше 16 в минуту называется:",a:["тахипноэ","брадипноэ","ортопноэ","апноэ"],c:1},
-{t:"Реанимация",q:"Одышкой называется:",a:["нарушение дыхания, которое сопровождается изменением его частоты и глубины","расстройство глубины дыхания","расстройство ритма дыхания","количество вдохов в 1 минуту"],c:0},
-{t:"Реанимация",q:"Экспираторной одышкой является:",a:["дыхание с затрудненным выдохом","дыхание с затрудненным вдохом","дыхание с затрудненным вдохом и выдохом","приступ удушья"],c:0},
-{t:"Реанимация",q:"Инспираторной одышкой является:",a:["дыхание с затрудненным выдохом","дыхание с затрудненным вдохом и выдохом","дыхание с затрудненным вдохом","удушье"],c:2},
-{t:"Реанимация",q:"Цианозом называется:",a:["синюшность","желтушность","покраснение","бледность"],c:0},
-{t:"Реанимация",q:"Сдавленный «петушиный» крик на вдохе у ребенка наблюдается при:",a:["бронхиальной астме","ларингоспазме","бронхите","фарингите"],c:1},
-{t:"Реанимация",q:"При приступе бронхиальной астмы выделяется:",a:["большое количество гнойной мокроты","мокрота в виде «малинового желе»","«ржавая» мокрота","небольшое количество вязкой стекловидной мокроты"],c:3},
-{t:"Реанимация",q:"При приступе бронхиальной астмы пациент принимает вынужденное положение:",a:["лежа на боку с согнутыми в коленях ногами","сидя с упором на руки","лежа с приподнятыми ногами","лежа с приподнятым головным концом"],c:1},
-{t:"Реанимация",q:"Экспираторная одышка, вынужденное положение, сухие свистящие хрипы характерны для:",a:["сердечной астмы","тромбоэмболии легочной артерии","приступа бронхиальной астмы","пневмоторакса"],c:2},
-{t:"Реанимация",q:"К развитию экспираторной одышки при приступе бронхиальной астмы приводит:",a:["спазм гладкой мускулатуры бронхов, отек слизистой и скопление вязкой мокроты","повышение давления в малом круге кровообращения","отек гортани","воспаление плевральных листков"],c:0},
-{t:"Реанимация",q:"Неотложные мероприятия при приступе бронхиальной астмы предполагают:",a:["применение ингаляторов с бронхолитиками","создание вынужденного положения в постели","проведение щелочно-масляных ингаляций","применение горчичных обертываний"],c:0},
-{t:"Реанимация",q:"Для купирования приступа бронхиальной астмы используют лекарственный препарат:",a:["морфин","папаверин","клонидин (клофелин)","беротек"],c:3},
-{t:"Реанимация",q:"При оказании неотложной помощи во время приступа бронхиальной астмы применяется:",a:["коделак","сальбутамол","преноксдиазин (либексин)","окселадин (тусупрекс)"],c:1},
-{t:"Реанимация",q:"Компетенция медицинской сестры во время приступа бронхиальной астмы у ребенка:",a:["введение эуфиллина внутривенно","введение антибиотиков","оксигенотерапия","проведение отвлекающих процедур"],c:2},
-{t:"Реанимация",q:"Первая помощь при приступе бронхиальной астмы:",a:["проведение постурального дренажа","введение преднизолона","использование карманного ингалятора","проведение дыхательной гимнастики"],c:2},
-{t:"Реанимация",q:"Поведение пострадавшего с частичной непроходимостью дыхательных путей, вызванной инородным телом:",a:["хватается за горло, шумно дышит, кашляет, просит о помощи","не может дышать, кашлять, говорить","внезапная синюшность, потеря сознания, судороги","хватается за горло, не может говорить, только кивает"],c:0},
-{t:"Реанимация",q:"Признаки полной обструкции дыхательных путей вследствие попадания инородного тела:",a:["жалоба на наличие инородного тела","невозможность говорить, кашлять, дышать","шумное дыхание, кашель","надрывный кашель, попытка говорить"],c:1},
-{t:"Реанимация",q:"Метод Геймлиха применяется при:",a:["травме позвоночника","инспираторной одышке","астматическом статусе","попадании инородного предмета в верхние дыхательные пути"],c:3},
-{t:"Реанимация",q:"Прием Геймлиха при инородном теле в гортани — это:",a:["серия толчков кулаком в область верхней половины живота для удаления инородного тела","запрокидывание головы и открывание рта","введение воздуховода","сочетание ИВЛ с непрямым массажем сердца"],c:0},
-{t:"ССС",q:"Максимальная частота сердечных сокращений у мужчины 65 лет при физической активности — не более:",a:["155 ударов в минуту","125 ударов в минуту","175 ударов в минуту","95 ударов в минуту"],c:0},
-{t:"ССС",q:"Ортостатическая гипотония возникает при:",a:["быстром переходе из вертикального в горизонтальное положение","длительной ходьбе","быстрой ходьбе","быстром переходе из горизонтального в вертикальное положение"],c:3},
-{t:"ССС",q:"Обморок характеризуется:",a:["снижением зрачковых реакций","кратковременной потерей сознания","выпадением корнеального рефлекса","полным выключением сознания с тотальной утратой восприятия"],c:1},
-{t:"ССС",q:"При вазопрессорном обмороке потере сознания предшествует:",a:["слабость, тошнота, звон в ушах, потемнение в глазах, головокружение","звуковые и зрительные галлюцинации, судороги","перемена положения тела","приступ кашля"],c:0},
-{t:"ССС",q:"Положение пациента при обмороке:",a:["горизонтальное, без подушки","сидя с опущенными ногами","горизонтальное с приподнятым ножным концом","горизонтальное с приподнятым головным концом"],c:2},
-{t:"ССС",q:"При оказании первой помощи при обмороке нужно:",a:["ввести внутривенно эуфиллин","дать нитроглицерин под язык","уложить с приподнятым головным концом","уложить с приподнятым ножным концом"],c:3},
-{t:"ССС",q:"Лекарственный препарат, рефлекторно восстанавливающий функцию дыхательного центра:",a:["морфин","раствор аммиака","налоксон","фенобарбитал"],c:1},
-{t:"ССС",q:"Независимые сестринские вмешательства при коллапсе:",a:["вызвать врача, уложить с приподнятым ножным концом","вызвать врача, уложить с приподнятым головным концом","вызвать врача, провести ИВЛ","успокоить пациента"],c:0},
-{t:"ССС",q:"Оптимальное положение пациента при коллапсе:",a:["приподнятый головной конец","приподнятый ножной конец","полусидя на кушетке","сидя на стуле"],c:1},
-{t:"ССС",q:"Фактором риска развития артериальной гипертензии является:",a:["стресс и психическое напряжение","низкое атмосферное давление","длительное переохлаждение","прием снотворных"],c:0},
-{t:"ССС",q:"К основным симптомам неосложненного гипертонического криза относятся:",a:["кровохарканье, сердцебиение, одышка","изжога, рвота, шум в ушах","отрыжка, слабость, метеоризм","головная боль, головокружение, пелена перед глазами"],c:3},
-{t:"ССС",q:"Твердый напряженный пульс наблюдается при:",a:["коллапсе","гипертоническом кризе","кардиогенном шоке","обмороке"],c:1},
-{t:"ССС",q:"При лечении гипертонической болезни применяют:",a:["дигоксин, димедрол","лантозид, корвалол","атропин, аспаркам","эналаприл, атенолол"],c:3},
-{t:"ССС",q:"При гипертоническом кризе пожилому человеку медсестра даст под язык:",a:["коринфар","анаприлин","капотен","клофелин"],c:2},
-{t:"ССС",q:"При гипертоническом кризе показано введение:",a:["адреналина","преднизолона","гепарина","каптоприла"],c:3},
-{t:"ССС",q:"После введения гипотензивных препаратов пациенту необходимо:",a:["вести активный образ жизни","соблюдать постельный режим 2-3 часа","соблюдать постельный режим 30 минут","соблюдать постельный режим сутки"],c:1},
-{t:"ССС",q:"Препарат первой помощи при стенокардии:",a:["нитроглицерин","нифедипин","верапамил","каптоприл"],c:0},
-{t:"ССС",q:"При сжимающей боли за грудиной на фоне стенокардии необходимо применить:",a:["кордиамин внутрь","папаверин внутримышечно","нитроглицерин под язык","мезатон внутривенно"],c:2},
-{t:"ССС",q:"Эффект нитроглицерина при приступе стенокардии обусловлен:",a:["расширением коллатеральных ветвей коронарных артерий","расширением периферических сосудов большого круга","урежением сердечного ритма","расширением коронарных артерий"],c:3},
-{t:"ССС",q:"Побочный эффект при приеме нитроглицерина:",a:["остеопороз","затруднение дыхания","снижение артериального давления","олигурия"],c:2},
-{t:"ССС",q:"К побочному действию нитроглицерина относится:",a:["головная боль","асцит","лихорадка","отеки"],c:0},
-{t:"ССС",q:"Для улучшения реологических свойств крови применяют дезагрегант:",a:["конкор","нитроглицерин","анаприлин","ацетилсалициловую кислоту"],c:3},
-{t:"ССС",q:"При сердечно-сосудистых заболеваниях для профилактики тромбообразования применяют:",a:["парацетамол","ибупрофен","ацетилсалициловую кислоту","метамизол натрия"],c:2},
-{t:"ССС",q:"Основная причина инфаркта миокарда:",a:["атеросклероз коронарных артерий","порок сердца","ревматический эндокардит","вирусный миокардит"],c:0},
-{t:"ССС",q:"Пациент с острым инфарктом миокарда должен быть госпитализирован:",a:["на 2-е сутки","в первый час","через 3-е суток","через неделю"],c:1},
-{t:"ССС",q:"При подозрении на острый инфаркт миокарда пациента госпитализируют в отделение:",a:["нейрососудистое","терапевтическое","реабилитационное","кардиологическое"],c:3},
-{t:"ССС",q:"Транспортировка пациентов с острым инфарктом миокарда осуществляется:",a:["машиной скорой медицинской помощи","городским такси","личным транспортом родственников","грузовым такси"],c:0},
-{t:"ССС",q:"Главным признаком типичного течения инфаркта миокарда является:",a:["низкое артериальное давление","брадикардия или тахикардия","боль за грудиной продолжительностью более 20 минут","холодный пот и резкая слабость"],c:2},
-{t:"ССС",q:"При инфаркте миокарда наблюдается:",a:["загрудинная боль, купирующаяся нитроглицерином","загрудинная боль, не купирующаяся нитроглицерином","колющая боль в области сердца","ноющая боль в области сердца"],c:1},
-{t:"ССС",q:"Противопоказанием к применению нитроглицерина является артериальное давление ниже:",a:["100/60 мм рт.ст.","90/70 мм рт.ст.","80/60 мм рт.ст.","70/50 мм рт.ст."],c:0},
-{t:"ССС",q:"Первая помощь пациенту при инфаркте миокарда:",a:["проводить в поликлинику к участковому врачу","вызвать врача, уложить с приподнятым головным концом, обеспечить полный покой","успокоить и уложить на правый бок, вызвать врача","вызвать врача, уложить с приподнятым ножным концом"],c:1},
-{t:"ССС",q:"Для купирования боли при инфаркте миокарда применяют:",a:["морфин","диклофенак","метамизол натрия (анальгин)","парацетамол"],c:0},
-{t:"ССС",q:"Применение морфина может привести к развитию:",a:["рвоты и поноса","гипотонии","тошноты и рвоты","бессонницы"],c:1},
-{t:"ССС",q:"К осложнению инфаркта миокарда относится:",a:["одышка","артрит","повышение артериального давления","кардиогенный шок"],c:3},
-{t:"ССС",q:"Шок при инфаркте миокарда:",a:["травматический","кардиогенный","анафилактический","гемотрансфузионный"],c:1},
-{t:"ССС",q:"Клиническими симптомами кардиогенного шока являются:",a:["снижение артериального давления, частый нитевидный пульс, резкая слабость","приступ удушья, сердцебиение, слабость","головокружение, тахикардия, головная боль","лихорадка, слабость, боль в грудной клетке"],c:0},
-{t:"ССС",q:"Выделение с кашлем пенистой мокроты, удушье, тахипноэ характерны для:",a:["сердечной астмы","пневмонии","бронхоэктатической болезни","отека лёгких"],c:3},
-{t:"ССС",q:"Пенистая розовая мокрота на фоне гипертонического криза — признак:",a:["бронхиальной астмы","крупозной пневмонии","отека легких","легочного кровотечения"],c:2},
-{t:"ССС",q:"Положение пациента при развитии приступа острой сердечной недостаточности:",a:["полусидя с опущенными вниз ногами","горизонтальное","горизонтальное с приподнятым ножным концом","горизонтальное с приподнятым головным концом"],c:0},
-{t:"ССС",q:"К нитратам относится:",a:["ивабрадин","нитроглицерин","триметазидин","верапамил"],c:1},
-{t:"Аллергозы",q:"Отек, угрожающий жизни:",a:["гидроцеле","гидронефроз","асцит","отек Квинке"],c:3},
-{t:"Аллергозы",q:"Ангионевротический отек (отек Квинке) чаще локализуется:",a:["на передней поверхности груди и живота","в области губ, щек, гортани","на спине","в области кистей и стоп"],c:1},
-{t:"Аллергозы",q:"Тяжелой формой аллергической реакции на введение лекарственного препарата является:",a:["анафилактический шок","повышение температуры тела","крапивница","покраснение"],c:0},
-{t:"Аллергозы",q:"Клиническим признаком анафилактического шока является:",a:["боль в суставах","повышение артериального давления","эйфория","снижение артериального давления"],c:3},
-{t:"Аллергозы",q:"К острым аллергическим реакциям, требующим экстренной помощи, относится:",a:["гипергликемическое состояние","анафилактический шок","гипертермический синдром","гипогликемическое состояние"],c:1},
-{t:"Аллергозы",q:"Наиболее опасным осложнением вакцинации является:",a:["гиперемия на месте инъекции","повышение температуры до 38°С","анафилактический шок","местное повышение температуры"],c:2},
-{t:"Аллергозы",q:"Лечение анафилактических реакций включает все препараты кроме:",a:["физиологического раствора","препаратов группы пенициллина","преднизолона","хлоропирамина (супрастин)"],c:1},
-{t:"Аллергозы",q:"При анафилактическом шоке лекарственные средства вводятся:",a:["внутримышечно","внутримышечно и подкожно","внутривенно","ректально"],c:2},
-{t:"Аллергозы",q:"При подозрении на шигеллез анализ кала направляется в лабораторию:",a:["бактериологическую","биохимическую","клиническую","вирусологическую"],c:0},
-{t:"Аллергозы",q:"Индивидуальную одежду медперсонала хирургических отделений следует менять при загрязнении и не реже чем:",a:["1 раз в день","1 раз в 2 дня","1 раз в неделю","2 раза в неделю"],c:0},
-{t:"Аллергозы",q:"Использованный уборочный инвентарь подлежит:",a:["промыванию","проветриванию","уничтожению","дезинфекции"],c:3},
-{t:"Аллергозы",q:"Потенциальными возбудителями инфекций, связанных с оказанием медпомощи, являются:",a:["бактерии, свободно живущие в окружающей среде","вирусы","условно-патогенные микроорганизмы","платные вши"],c:2},
-{t:"Аллергозы",q:"Основой профилактики инфекций, связанных с оказанием медпомощи, является:",a:["соблюдение санитарно-гигиенических норм и правил","использование дезинфицирующих средств","сокращение числа инвазивных процедур","использование технологий уничтожения возбудителей"],c:0},
-{t:"Аллергозы",q:"К искусственному пути передачи инфекций, связанных с оказанием медпомощи, относится:",a:["воздушно-капельный","контактно-бытовой","артифициальный","воздушно-пылевой"],c:2},
-{t:"Аллергозы",q:"Гипербарическая оксигенация осуществляется:",a:["в барокамере","в кислородной палатке","через носовой катетер","через кислородную маску"],c:0},
-{t:"Хирургия",q:"При сильных болях в животе на догоспитальном этапе:",a:["необходимо ввести анальгетик","можно дать спазмолитическое средство","нельзя вводить анальгетик","приложить к животу грелку"],c:2},
-{t:"Хирургия",q:"Помощь пациенту при подозрении на острый аппендицит:",a:["введение анальгетиков","холод на живот, госпитализация","введение антибактериальных средств","грелка на живот"],c:1},
-{t:"Хирургия",q:"Компетенция медсестры при оказании первой помощи при ушибе:",a:["обезболивание места ушиба","наложение асептической повязки","наложение давящей повязки, местно холод","наложение гипсовой повязки"],c:2},
-{t:"Хирургия",q:"Симптом вывиха:",a:["изменение абсолютной длины конечности","патологическая подвижность в поврежденном суставе","крепитация костных отломков","изменение относительной длины конечности"],c:3},
-{t:"Хирургия",q:"Первая помощь при травматических вывихах конечностей:",a:["иммобилизация, обезболивание, госпитализация","вправление вывиха","госпитализация в травмпункт","обезболивание и госпитализация"],c:0},
-{t:"Хирургия",q:"Абсолютный признак перелома костей:",a:["деформация сустава","отечность места повреждения","боль","патологическая подвижность костных отломков"],c:3},
-{t:"Хирургия",q:"Шина Крамера накладывается при:",a:["переломах ключицы","переломах плечевой кости","повреждении тазобедренного сустава","повреждении коленного сустава"],c:1},
-{t:"Хирургия",q:"Границы транспортной иммобилизации при переломе плечевой кости:",a:["кисть на больной стороне — лопатка больной стороны","лучезапястный сустав — лопатка больной стороны","лучезапястный сустав — плечевой сустав больной стороны","пальцы кисти — лопатка здоровой стороны"],c:1},
-{t:"Хирургия",q:"Шина Дитерихса накладывается при переломах:",a:["плечевой кости","бедренной кости","локтевой кости","ключицы"],c:1},
-{t:"Хирургия",q:"Пневмоторакс — это:",a:["скопление воздуха в плевральной полости","открытое ранение живота","затрудненное дыхание","иммобилизация грудной клетки"],c:0},
-{t:"Хирургия",q:"Неотложная помощь при открытом пневмотораксе:",a:["пункция плевральной полости","наложение ватно-марлевой повязки","наложение окклюзионной повязки","остановка легочного кровотечения"],c:2},
-{t:"Хирургия",q:"При открытой ране грудной клетки необходимо:",a:["перевязать рану","наложить окклюзионную повязку","наложить шину","наложить шину с возвращением костей"],c:1},
-{t:"Хирургия",q:"Шоком называется:",a:["острая сердечная недостаточность","острое повышение тонуса периферических сосудов","острая сердечно-сосудистая недостаточность","острая недостаточность по малому кругу кровообращения"],c:2},
-{t:"Хирургия",q:"Бледность кожных покровов наблюдается при:",a:["острой почечной недостаточности","острой печеночной недостаточности","отравлении угарным газом","острой массивной кровопотере"],c:3},
-{t:"Хирургия",q:"Пульс чаще исследуют на артериях:",a:["локтевой и бедренной","височной и подмышечной","лучевой и сонной","подколенной и подмышечной"],c:2},
-{t:"Хирургия",q:"Признак острой массивной кровопотери:",a:["слабый частый пульс","повышение температуры тела","повышение артериального давления","гиперемия кожных покровов"],c:0},
-{t:"Хирургия",q:"При ранении центральных вен может развиться эмболия:",a:["газовая","жировая","тканевая","воздушная"],c:3},
-{t:"Хирургия",q:"При появлении у пациента рвоты «кофейной гущей» вне медорганизации нужно:",a:["наблюдать амбулаторно","срочно госпитализировать","ввести анальгетики","направить в поликлинику"],c:1},
-{t:"Хирургия",q:"При желудочном кровотечении кал бывает:",a:["«овечий кал»","обесцвеченный","кровянистый","дегтеобразный"],c:3},
-{t:"Хирургия",q:"При желудочном кровотечении необходимо пациенту:",a:["положить грелку на живот","промыть желудок","поставить масляную клизму","положить пузырь со льдом на живот"],c:3},
-{t:"Хирургия",q:"При желудочно-кишечном кровотечении пациента необходимо обеспечить:",a:["внутримышечным введением викасола","внутривенным введением хлористого кальция","пузырем со льдом на живот","введением анальгетиков"],c:2},
-{t:"Хирургия",q:"При промывании желудка пациенту в сознании медсестра должна:",a:["получить согласие пациента на манипуляцию","получить согласие лечащего врача","не предупреждать пациента","вызвать дежурного врача"],c:0},
-{t:"Хирургия",q:"Помощь пациенту с легочным кровотечением на догоспитальном этапе:",a:["введение сосудосуживающих средств","подготовка набора для плевральной пункции","холод на грудную клетку","измерение температуры"],c:2},
-{t:"Хирургия",q:"Сестринская помощь при кровотечении из бедренной артерии:",a:["наложение артериального жгута выше места повреждения","тампонада раны","применение гемостатической губки","наложение давящей повязки"],c:0},
-{t:"Хирургия",q:"Первая помощь при носовом кровотечении у ребенка:",a:["усадить, запрокинув голову назад","усадить, слегка наклонив голову вниз","уложить на бок","уложить с возвышенным головным концом"],c:1},
-{t:"Хирургия",q:"Для восполнения дефицита ОЦК при острой кровопотере используют:",a:["физиологический раствор","гипертонический раствор","плазмозаменители","солевые растворы"],c:2},
-{t:"Хирургия",q:"Признаки правильно наложенного кровоостанавливающего жгута:",a:["чувство онемения в конечности","прекращение кровотечения и исчезновение пульса на периферической артерии","прекращение кровотечения и онемение конечности","падение артериального давления"],c:1},
-{t:"Хирургия",q:"Помощь медсестры при желудочно-кишечном кровотечении:",a:["обеспечить полный покой, холод на эпигастральную область","отвести в ближайшую поликлинику","провести промывание желудка","обезболить"],c:0},
-{t:"Хирургия",q:"При легочном кровотечении у пациента медсестра должна:",a:["обеспечить больному полный покой","вызвать врача","поставить банки, горчичники","провести оксигенотерапию"],c:0},
-{t:"Хирургия",q:"Снижение ОЦК — причина шока:",a:["кардиогенного","септического","гиповолемического","анафилактического"],c:2},
-{t:"Хирургия",q:"Шок при острой массивной кровопотере:",a:["кардиогенный","гиповолемический","септический","гемотрансфузионный"],c:1},
-{t:"Хирургия",q:"Клинические симптомы при геморрагическом шоке:",a:["хрипы в легких","тошнота и рвота","задержка газов и стула","падение артериального давления и тахикардия"],c:3},
-{t:"Хирургия",q:"Трансфузия — это:",a:["введение солевых растворов","введение лекарственных средств","введение антибиотиков","переливание крови и ее компонентов"],c:3},
-{t:"Хирургия",q:"Инфузионная терапия проводится с целью:",a:["поддержания ОЦК и водно-электролитного баланса","переливания крови","переливания плазмы","обезболивания"],c:0},
-{t:"Хирургия",q:"Смена повязки, фиксирующей центральный катетер, выполняется:",a:["еженедельно","3 раза в день","ежечасно","по мере загрязнения, не реже 1 раза в сутки"],c:3},
-{t:"Урология",q:"Суточный диурез у взрослых составляет:",a:["от 200 мл до 500 мл","от 800 мл до 2000 мл","от 500 мл до 800 мл","от 2000 мл до 3000 мл"],c:1},
-{t:"Урология",q:"Суточным диурезом называется:",a:["процесс образования и выделения мочи","общее количество введенной за сутки жидкости","общее количество мочи, выделенной за сутки","соотношение введенной и выделенной жидкости"],c:2},
-{t:"Урология",q:"Анурией называется:",a:["много мочи","нормальное количество мочи","преобладание ночного диуреза над дневным","отсутствие мочи"],c:3},
-{t:"Урология",q:"Термин «протеинурия» означает наличие в моче:",a:["лейкоцитов","эритроцитов","белка","глюкозы"],c:2},
-{t:"Урология",q:"Рентгенологическое исследование почек и мочевыводящих путей с контрастированием:",a:["ирригоскопия","томография","экскреторная урография","хромоцистоскопия"],c:2},
-{t:"Неврология",q:"Пострадавший с подозрением на сотрясение головного мозга госпитализируется в отделение:",a:["интенсивной терапии и реанимации","хирургическое","травматологическое или нейрохирургическое","реанимационное"],c:2},
-{t:"Неврология",q:"К рентгенологическому методу диагностики относится:",a:["ультразвуковое исследование","компьютерная томография","спирография","электрокардиография"],c:1},
-{t:"Неврология",q:"Степень угнетения сознания определяется по:",a:["шкале Глазго","шкале Апгар","индексу Альговера","суммарному сердечно-сосудистому риску"],c:0},
-{t:"Неврология",q:"По шкале Глазго дается оценка в баллах по трем параметрам:",a:["речи, слуха и зрения","слуха и двигательной реакции","зрения, слуха и обоняния","речевой реакции, двигательной реакции, открывания глаз"],c:3},
-{t:"Неврология",q:"Об оглушенности сознания по шкале Глазго свидетельствует сумма баллов:",a:["15-16","13-14","9-12","менее 8"],c:1},
-{t:"Неврология",q:"Сумма баллов по шкале Глазго менее восьми свидетельствует о:",a:["коме","сопоре","оглушении","ясном сознании"],c:0},
-{t:"Неврология",q:"Для коматозного состояния характерно все, кроме:",a:["отсутствия реакций на внешние раздражители","кратковременной потери сознания","длительной потери сознания","снижения рефлексов"],c:1},
-{t:"Неврология",q:"Оптимальным положением для пациента в коматозном состоянии является положение на:",a:["боку","спине с опущенным головным концом","спине с опущенным ножным концом","животе"],c:0},
-{t:"Неврология",q:"Пациенты в коматозном состоянии при травмах позвоночника транспортируются в положении на:",a:["боку на обычных носилках","животе на обычных носилках","спине на щите","боку на щите"],c:2},
-{t:"Неврология",q:"Для предупреждения высыхания роговицы пациенту в коме нужно:",a:["проводить инфузионную терапию","смазать веки солкосерилом","накладывать бинокулярную повязку","периодически закапывать в глаза изотонический раствор натрия хлорида"],c:3},
-{t:"Неврология",q:"Регургитацией называется:",a:["затекание содержимого ротоглотки в трахею","затекание жидкого желудочного содержимого по пищеводу в ротоглотку","гиперсаливация","вид носового кровотечения"],c:1},
-{t:"Неврология",q:"Первая помощь при приступе эпилепсии:",a:["выпрямить конечности","к голове приложить холод","усадить больного","предотвратить травмы больного"],c:3},
-{t:"Неврология",q:"При сахарном диабете нарушена эндокринная функция:",a:["печени","поджелудочной железы","гипофиза","щитовидной железы"],c:1},
-{t:"Неврология",q:"Для сахарного диабета характерна:",a:["гипопротеинемия","гиперпротеинемия","гипергликемия","гипербилирубинемия"],c:2},
-{t:"Неврология",q:"Глюкометр используется для измерения уровня:",a:["глюкозы в крови","глюкозы в моче","кетоновых тел в моче","глюкозы в пищевых продуктах"],c:0},
-{t:"Неврология",q:"При сахарном диабете в анализе мочи отмечается:",a:["бактериурия","фосфатурия","глюкозурия","пиурия"],c:2},
-{t:"Неврология",q:"Запах ацетона изо рта характерен для комы:",a:["гипогликемической","уремической","гипергликемической","мозговой"],c:2},
-{t:"Неврология",q:"Причина гипогликемической комы:",a:["несоблюдение предписаний врача","передозировка инсулина","самостоятельная отмена лекарств","пропуск инъекций инсулина"],c:1},
-{t:"Неврология",q:"Кома при передозировке инсулина:",a:["уремическая","кетоацидотическая","гипогликемическая","гипергликемическая"],c:2},
-{t:"Неврология",q:"К основным симптомам гипогликемического состояния относятся:",a:["чувство голода, потливость","боли в области сердца, одышка","одышка, сухой кашель","отеки, головная боль"],c:0},
-{t:"Неврология",q:"При оказании первой помощи пациенту с гипогликемическим состоянием необходимо:",a:["ввести дибазол","ввести инсулин","напоить сладким чаем","напоить отваром шиповника"],c:2},
-{t:"Отравления",q:"Последовательность действий при остром лекарственном отравлении таблетками:",a:["промывание желудка, прием адсорбента, очистительная клизма","прием адсорбента, промывание желудка, очистительная клизма","очистительная клизма, прием адсорбента, промывание желудка","промывание желудка, очистительная клизма, прием адсорбента"],c:0},
-{t:"Отравления",q:"Неотложная помощь при пищевом отравлении:",a:["поставить грелку на живот","поставить масляную клизму","промыть желудок","провести дуоденальное зондирование"],c:2},
-{t:"Отравления",q:"При передозировке опиатов в качестве антагониста применяют:",a:["никетамид (кордиамин)","мексидол","гидрокортизон","налоксон"],c:3},
-{t:"Отравления",q:"Антидот при отравлении метиловым спиртом:",a:["гидрокарбонат натрия","этиловый спирт","перманганат калия","атропин"],c:1},
-{t:"Отравления",q:"Увлажнение кислорода при оксигенотерапии осуществляется при помощи аппарата:",a:["Илизарова","Кузнецова","Дитерихса","Боброва"],c:3},
-{t:"Отравления",q:"Цвет кислородных баллонов:",a:["голубой","серый","черный","белый"],c:0},
-{t:"Отравления",q:"Первая помощь при термических ожогах 1 и 2 степени:",a:["устранить причину, промыть под холодной водой, наложить асептическую повязку","устранить причину, наложить мазевую повязку","обработать 70% этиловым спиртом","обработать 96% этиловым спиртом"],c:0},
-{t:"Отравления",q:"На обожженную поверхность накладывается:",a:["повязка с фурациллином","повязка с синтомициновой эмульсией","повязка с раствором бикарбоната натрия","сухая стерильная повязка"],c:3},
-{t:"Отравления",q:"При гипертермии у детей с температурой до 38,5°С рекомендуется:",a:["введение жаропонижающих","физическое охлаждение","проведение промывания желудка","постановка очистительной клизмы"],c:1},
-{t:"Отравления",q:"Первая помощь при тепловом ударе:",a:["укрыть влажной простыней","нанести крем на тело","устранить тепловое воздействие, поместить в тень, смочить лицо прохладной водой","дать теплое питьё"],c:2},
-{t:"Отравления",q:"Неотложная доврачебная помощь при тепловом ударе:",a:["непрямой массаж сердца и ИВЛ","введение кордиамина","уложить в боковое положение, дать прохладное питье","перенести в прохладное место, положить холод на проекции крупных сосудов"],c:3},
-{t:"Отравления",q:"Помощь пациенту с отморожением вне медорганизации включает:",a:["горячее питье, полуспиртовый компресс","горячее питье, термоизоляционная повязка","растирание пораженного участка подручными средствами","горячее питье, растирание пораженного участка"],c:1},
-{t:"Отравления",q:"Первая помощь при травме позвоночника:",a:["обезболить","вызвать скорую помощь, положение пострадавшего не менять","уложить на спину","уложить на левый бок"],c:1},
-{t:"Отравления",q:"Положение тела пострадавшего с травмой грудной клетки:",a:["полусидя","лежа на спине","лежа на боку неповрежденной стороны","лежа на спине, плечеголовной конец приподнят"],c:0},
-{t:"Отравления",q:"При переломе ребер оптимальным положением для больного является положение:",a:["лежа на здоровом боку","лежа на больном боку","лежа на спине","сидя"],c:0},
-{t:"Отравления",q:"Первая помощь на месте происшествия при переломе длинной трубчатой кости:",a:["выполнение скелетного вытяжения","иммобилизация конечности транспортной шиной","выполнение репозиции отломков","использование шины Белера"],c:1},
-{t:"Отравления",q:"Первая помощь при переломе конечности:",a:["давящая повязка на поврежденную конечность","обезболивание","иммобилизация поврежденной конечности","воротник Шанца"],c:2},
-{t:"Отравления",q:"Первая помощь при закрытых переломах костей включает:",a:["иммобилизацию табельными и подручными средствами","сопоставление отломков кости","вправление вышедшей наружу кости","наложение стерильной повязки"],c:0},
-{t:"Отравления",q:"Первая помощь при открытых переломах костей включает:",a:["наложение стерильной повязки","иммобилизацию табельными средствами","все перечисленное","иммобилизацию подручными средствами"],c:2},
-{t:"Отравления",q:"При электротравме оказание помощи должно начинаться с:",a:["непрямого массажа сердца","прекращения воздействия электрического тока","искусственной вентиляции легких","прекардиального удара"],c:1},
-{t:"Отравления",q:"Опасность при укусе человека бешеным животным:",a:["заражение туберкулезом","развитие вирусной инфекции","перелом костей","заражение бешенством"],c:3},
-{t:"Отравления",q:"Если после укуса клеща ребенок заболел энцефалитом, клещ в данном случае является:",a:["фактором передачи инфекции","входными воротами инфекции","переносчиком инфекции","механизмом передачи инфекции"],c:2},
-{t:"Отравления",q:"Путь передачи клещевого энцефалита:",a:["фекально-оральный","трансмиссивный","воздушно-капельный","половой"],c:1},
-{t:"Терминальные",q:"К терминальным состояниям человека относится:",a:["любое бессознательное состояние","биологическая смерть","преагония, агония, клиническая смерть","остановка сердца"],c:2},
-{t:"Терминальные",q:"К терминальным состояниям не относится:",a:["шок","преагония","терминальная пауза","клиническая смерть"],c:0},
-{t:"Терминальные",q:"Причина развития терминального состояния:",a:["хроническое заболевание желудка","кровопотеря более 60% ОЦК","компенсированный сахарный диабет","стадия реконвалесценции вирусного гепатита В"],c:1},
-{t:"Терминальные",q:"Отсутствие дыхания — это:",a:["тахипноэ","брадипноэ","диспноэ","апноэ"],c:3},
-{t:"Терминальные",q:"Достоверным признаком клинической смерти являются:",a:["отсутствие сознания","отсутствие дыхания, сознания и пульса на сонной артерии","отсутствие пульса на лучевой артерии","изменение величины зрачков"],c:1},
-{t:"Терминальные",q:"К признакам клинической смерти не относится:",a:["отсутствие сознания","отсутствие дыхания","появление трупных пятен","отсутствие сердцебиения"],c:2},
-{t:"Терминальные",q:"Продолжительность клинической смерти:",a:["1-2 минуты","10-12 минут","более 20 минут","4-6 минут"],c:3},
-{t:"Терминальные",q:"Необратимым этапом умирания организма является:",a:["клиническая смерть","агония","преагония","биологическая смерть"],c:3},
-{t:"Терминальные",q:"К достоверным признакам биологической смерти не относится:",a:["появление трупных пятен","расширение зрачков и утрата их реакции на свет","появление трупного окоченения","симптом «кошачьего глаза»"],c:1},
-{t:"Терминальные",q:"Признак биологической смерти:",a:["симптом деформации зрачка","прекращение дыхания","расширение зрачка","прекращение сердечной деятельности"],c:0},
-{t:"Терминальные",q:"Наступление биологической смерти пациента констатирует:",a:["постовая медсестра","процедурная медсестра","старшая медсестра","врач"],c:3},
-{t:"Терминальные",q:"Медицинская помощь оказывается:",a:["медицинскими работниками с использованием табельных средств","населением с использованием подручных средств","спасателями с использованием табельных средств","медработниками с использованием подручных средств"],c:0},
-{t:"Терминальные",q:"Перед оказанием первой помощи необходимо:",a:["получить разрешение у диспетчера экстренных служб","получить разрешение у пострадавшего","убедиться в собственной безопасности","получить разрешение у родственников пострадавшего"],c:2},
-{t:"Терминальные",q:"В случае угрозы вашей безопасности при оказании первой помощи нужно:",a:["попытаться успокоить пострадавшего","отойти на безопасное расстояние, позвать на помощь","постараться усмирить пострадавшего","говорить с пострадавшим властно"],c:1},
-{t:"Терминальные",q:"Оптимальные сроки оказания первой помощи при остановке дыхания и кровообращения:",a:["до 15-20 минут","до 12-15 минут","первые 5 минут","до 8-10 минут"],c:2},
-{t:"Терминальные",q:"Реанимация — это:",a:["разновидность несчастных случаев у детей","комплекс лечебных мероприятий, направленных на восстановление жизнедеятельности организма","угнетение жизненных функций","совокупность неотложных состояний"],c:1},
-{t:"Терминальные",q:"Реанимация пациенту показана:",a:["при появлении признаков клинической смерти","при появлении признаков биологической смерти","только при внезапной смерти молодых пациентов и детей","только при внезапной смерти у пожилых больных"],c:0},
-{t:"Терминальные",q:"Показание к проведению сердечно-легочной реанимации:",a:["отсутствие сознания","резкое падение артериального давления","резкое повышение артериального давления","отсутствие сознания и дыхания"],c:3},
-{t:"Терминальные",q:"Реанимация пациентов в старческом возрасте показана при:",a:["внезапном наступлении клинической смерти","остановке сердца в течение одного часа","обмороке","биологической смерти"],c:0},
-{t:"Терминальные",q:"Реанимационные мероприятия не проводятся при наличии признаков:",a:["острой почечной недостаточности","острой печеночной недостаточности","острой массивной кровопотери","биологической смерти"],c:3},
-{t:"Терминальные",q:"Наиболее эффективными мероприятиями базовой СЛР являются:",a:["прекардиальный удар, согревание","внутрисердечное введение адреналина, массаж воротниковой зоны","закрытый массаж и дефибрилляция сердца","искусственное дыхание, активизация рефлексов"],c:2},
-{t:"Терминальные",q:"Для оценки сознания пострадавшего необходимо:",a:["осторожно встряхнуть его за плечи","похлопать его по щекам","поднести к носу ватку с нашатырным спиртом","надавить на болевые точки"],c:0},
-{t:"Терминальные",q:"При отсутствии сознания необходимо:",a:["вызвать «скорую помощь»","придать пострадавшему устойчивое боковое положение","обеспечить проходимость дыхательных путей, определить наличие дыхания","начать проведение СЛР"],c:2},
-{t:"Терминальные",q:"Прием «запрокидывание головы + выдвижение нижней челюсти» обеспечивает:",a:["адекватное кровообращение","проходимость дыхательных путей","устойчивое положение туловища","адекватный уровень артериального давления"],c:1},
-{t:"Терминальные",q:"Для восстановления проходимости дыхательных путей пострадавшему без сознания необходимо:",a:["запрокинуть голову, приподняв подбородок","приподнять голову, поддерживая шею","дыхательные пути открывать не обязательно","запрокинуть голову, подложить под шею валик"],c:0},
-{t:"Терминальные",q:"Для определения наличия у пациента дыхания при терминальном состоянии медсестра должна:",a:["провести подсчет дыхательных движений","измерить физиологические показатели кровообращения","осуществить прием Геймлиха","наклониться ухом к лицу пациента, услышать выдыхаемый воздух или ощутить его щекой и увидеть экскурсию грудной клетки"],c:3},
-{t:"Терминальные",q:"При отсутствии у пострадавшего сознания и наличии самостоятельного дыхания следует:",a:["подложить под голову валик из одежды","повернуть пострадавшего на бок","придать пострадавшему устойчивое боковое положение","подложить валик из одежды под плечи пострадавшего"],c:2},
-{t:"Терминальные",q:"Вызов скорой медицинской помощи к месту происшествия производится:",a:["немедленно после прибытия на место происшествия","после определения состояний, представляющих угрозу жизни","в случае неэффективности мероприятий первой помощи","при выявлении пострадавших в значительном количестве"],c:1},
-{t:"Терминальные",q:"Поверхность, на которой лежит пациент при проведении компрессий грудной клетки, должна быть:",a:["мягкой","жесткой","наклонной","неровной"],c:1},
-{t:"Терминальные",q:"Местом приложения усилий при непрямом массаже сердца взрослому является:",a:["граница между средней и нижней третями грудины","верхняя треть грудины","средняя треть грудины","нижняя треть грудины"],c:0},
-{t:"Терминальные",q:"У взрослых к первому этапу СЛР относится:",a:["обеспечение проходимости верхних дыхательных путей","проведение искусственной вентиляции легких","контроль показателей кровообращения","проведение закрытого массажа сердца"],c:0},
-{t:"Терминальные",q:"При проведении компрессий грудной клетки ладони располагают:",a:["на верхней трети грудины","на границе средней и нижней трети грудины","на границе верхней и средней трети грудины","в пятом межреберном промежутке слева"],c:1},
-{t:"Терминальные",q:"Нажатие на грудину при непрямом массаже сердца проводится:",a:["всей ладонной поверхностью, не сгибая рук в локтях","запястьями, умеренно согнув руки в локтях","основанием ладони, не сгибая рук в локтях","ладонью, сжатой в кулак"],c:2},
-{t:"Терминальные",q:"При компрессии грудной клетки взрослому необходимо надавливать на грудину на глубину:",a:["5-6 см","2-3 см","3-4 см","4-5 см"],c:0},
-{t:"Терминальные",q:"Соотношение компрессий на грудину и искусственных вдохов при реанимации:",a:["2:15","30:2","1:5","3:6"],c:1},
-{t:"Терминальные",q:"Признак правильности искусственной вентиляции легких:",a:["урежение пульса","появление пульса","сужение зрачков","экскурсия грудной клетки"],c:3},
-{t:"Терминальные",q:"Признак эффективности реанимационных мероприятий:",a:["появление пульсовой волны на сонной артерии, сужение зрачков","отсутствие экскурсии грудной клетки","расширенные зрачки","отсутствие пульсовой волны на сонной артерии"],c:0},
-{t:"Терминальные",q:"Показание к прекращению сердечно-легочной реанимации:",a:["появление признаков биологической смерти","отсутствие признаков эффективного кровообращения","отсутствие самостоятельного дыхания","широкие зрачки"],c:0},
-{t:"Терминальные",q:"Реанимацию можно прекратить при:",a:["отсутствии признаков эффективности СЛР на протяжении 10 минут","попадании желудочного содержимого в дыхательные пути","отсутствии признаков эффективности СЛР на протяжении 30 минут","появлении пенистой мокроты из верхних дыхательных путей"],c:2},
-{t:"Терминальные",q:"Неэффективные реанимационные мероприятия продолжаются:",a:["3-6 минут","2 часа","15-20 минут","30 минут"],c:3},
-{t:"Терминальные",q:"Возможное осложнение при проведении компрессий грудной клетки:",a:["перелом ребер","перелом ключицы","повреждение трахеи","перелом позвоночника"],c:0},
-{t:"Терминальные",q:"Мешок «АМБУ» используется для:",a:["сбора отходов класса А","проведения непрямого массажа сердца","сбора отходов класса Б","проведения искусственной вентиляции легких"],c:3},
-{t:"Терминальные",q:"На электроды дефибриллятора накладываются салфетки, смоченные:",a:["спиртом","физиологическим раствором","нашатырным спиртом","фурацилином"],c:1},
-{t:"Терминальные",q:"Наблюдение за пострадавшим после оказания первой помощи проводится:",a:["до прибытия бригады скорой медицинской помощи","до улучшения его самочувствия","в течение первого часа","до момента передачи его бригаде скорой медицинской помощи"],c:3},
-{t:"Терминальные",q:"Интенсивное наблюдение за пациентами в критическом состоянии включает:",a:["мониторинг жизненно важных функций","выявление проблем пациента","выполнение мероприятий гигиенического ухода","определение основных биохимических показателей крови"],c:0},
-{t:"Терминальные",q:"Цель придания пострадавшему оптимального положения тела при оказании первой помощи:",a:["повышение удобства для человека, оказывающего помощь","обеспечение доступа для наложения повязок","предупреждение самопроизвольного перемещения тела","обеспечение комфорта, уменьшение степени страданий"],c:3},
-{t:"Терминальные",q:"Если пострадавшему успешно проведена СЛР, но он по-прежнему без сознания, необходимо:",a:["продолжить СЛР с осторожностью","придать пострадавшему устойчивое боковое положение","позвонить и отменить вызов скорой","сообщить об этом диспетчеру по номеру экстренного вызова"],c:1},
-{t:"Терминальные",q:"Специализированное мероприятие сердечно-легочной реанимации:",a:["наружный массаж сердца","прием Сафара","введение адреналина","искусственное дыхание «рот в рот»"],c:2}
+{t:"Акушерство",q:"оценка новорожденного по шкале апгар проводится",a:["перед переводом из родового блока","на 10 минуте жизни","на 1-ой и 5-ой минутах жизни","перед выпиской из родильного дома"],c:2,e:"Шкала Апгар — на 1-й и 5-й минутах."},
+{t:"Акушерство",q:"гипогалактией называется",a:["непереносимость грудного молока у ребенка","воспаление молочной железы у женщины","снижение потребности ребенка в грудном молоке","снижение выработки молока в молочных железах"],c:3,e:"Гипогалактия — снижение лактации."},
+{t:"Акушерство",q:"первым периодом родов считается период",a:["от начала родовой деятельности до раскрытия шейки матки","с момента рождения плода до рождения последа","от раскрытия шейки матки до изгнания плода","с момента отхождения околоплодных вод"],c:0,e:"Первый период — раскрытие шейки матки."},
+{t:"Акушерство",q:"физиологическая беременность продолжается",a:["280 дней","220 дней","240 дней","300 дней"],c:0,e:"280 дней (40 недель)."},
+{t:"Акушерство",q:"в яичке мужчины вырабатывается гормон",a:["прогестерон","пролактин","эстроген","тестостерон"],c:3,e:"Тестостерон."},
+{t:"Акушерство",q:"пороки развития плода вызывает прежде всего перенесенное в ранние сроки беременности",a:["пневмония","ревматизм","краснуха","панкреатит"],c:2,e:"Краснуха — тератогенный фактор."},
+{t:"Акушерство",q:"менопаузой называют",a:["период времени после окончания репродуктивного возраста","период стабильной менструальной функции","период наступления первой менструации","последнюю самостоятельную менструацию"],c:3,e:"Последняя самостоятельная менструация."},
+{t:"Геронтология",q:"геронтология — это",a:["наука о профилактике и лечении болезней старческого возраста","наука о здоровой женщине","наука о старении","наука о смерти"],c:2,e:"Наука о старении."},
+{t:"Акушерство",q:"рекомендуемая периодичность осмотра женщины врачом-акушером-гинекологом составляет",a:["1 раз в год","1 раз в 2 года","4 раза в год","2 раза в год"],c:0,e:"1 раз в год."},
+{t:"Акушерство",q:"время полового созревания называется",a:["пренатальным периодом","фертильным периодом","пубертатным периодом","юношеским периодом"],c:2,e:"Пубертатный период."},
+{t:"Геронтология",q:"к изменениям дыхательной системы у лиц в старческом возрасте относится",a:["снижение жизненной ёмкости легких","увеличение жизненной ёмкости легких","увеличение количества альвеол","увеличение дыхательного объема легких"],c:0,e:"ЖЁЛ снижается."},
+{t:"Геронтология",q:"анатомо-функциональные изменения пищеварительной системы у лиц пожилого возраста характеризуются",a:["снижением перистальтики кишечника","усилением перистальтики кишечника","уменьшением длины кишечника","гипертрофией обкладочных клеток желудка"],c:0,e:"Перистальтика снижается."},
+{t:"Профилактика",q:"оценка степени суммарного сердечно-сосудистого риска проводится по",a:["шкале score","шкале нортон","шкале ватерлоу","госпитальной шкале тревоги и депрессии"],c:0,e:"SCORE."},
+{t:"ССС",q:"для оценки функционального состояния сердечно-сосудистой системы медицинская сестра может самостоятельно провести",a:["эхокардиографию","измерение артериального давления","определение холестерин липопротеидов","электрокардиографию"],c:1,e:"Измерение АД."},
+{t:"Инфекции",q:"из приведенных ниже возбудителей заболеваний самыми устойчивыми к воздействию физических, химических и биологических факторов являются возбудители",a:["вирусного гепатита в","дизентерии","холеры","сальмонеллеза"],c:0,e:"Вирус гепатита B."},
+{t:"ССС",q:"фактором риска развития атеросклероза является",a:["недостаток белка в крови","недостаточное поступление холестерина через продукты питания","избыток холестерина","нарушение холестеринового обмена"],c:3,e:"Нарушение холестеринового обмена."},
+{t:"Профилактика",q:"формирование здорового образа жизни обеспечивается",a:["путем проведения рекламы специализированных видов питания","путем проведения обязательной иммунопрофилактики","путем информирования о новых достижениях в области лечения заболеваний","путем проведения мероприятий, направленных на информирование граждан о факторах риска для их здоровья"],c:3,e:"Информирование о факторах риска."},
+{t:"Питание",q:"дефицит белка в рационе питания может привести к",a:["отекам","авитаминозу","повышению работоспособности","снижению общего холестерина в крови"],c:0,e:"Отёки."},
+{t:"Питание",q:"при дефиците в рационе питания витаминов группы в развиваются",a:["анемия, повышенная кровоточивость","цинга, нарушения зрения","заболевания нервной системы","рахит, цинга"],c:2,e:"Заболевания нервной системы."},
+{t:"Питание",q:"дефицит йода в рационе питания в зрелом возрасте приводит к",a:["повышенной утомляемости","задержке физического развития","развитию остеопороза","онкологическим заболеваниям"],c:0,e:"Утомляемость."},
+{t:"Профилактика",q:"формирование здорового образа жизни обеспечивается",a:["путем проведения рекламы специализированных видов питания","путем проведения обязательной иммунопрофилактики","путем информирования о новых достижениях в области лечения заболеваний","созданием условий для ведения здорового образа жизни"],c:3,e:"Создание условий для ЗОЖ."},
+{t:"Профилактика",q:"диспансеризация взрослого населения проводится в",a:["два этапа","один этап","три этапа","четыре этапа"],c:0,e:"Два этапа."},
+{t:"Профилактика",q:"цель осмотра и обследования школьников врачами специалистами, врачом-гинекологом, врачом-урологом",a:["динамическое диспансерное наблюдение за детьми группы риска","разработка программ оздоровления, лечения и реабилитации с учетом выявленных заболеваний","раннее выявление и профилактика развития заболеваний, которые приводят к нарушениям репродуктивной сферы","раннее выявление групп риска по развитию хронических заболеваний"],c:2,e:"Раннее выявление нарушений репродуктивной сферы."},
+{t:"Профилактика",q:"целью первичной профилактики является",a:["достижение длительной и стойкой ремиссии при хроническом заболевании","укрепление и сохранение здоровья человека, предупреждение заболеваний","сохранение здоровья у людей из групп риска, подверженных неблагоприятному воздействию факторов риска","поддержание качества жизни пациентов"],c:1,e:"Предупреждение заболеваний у здоровых."},
+{t:"Профилактика",q:"целью третичной профилактики является",a:["система мер, направленных на профилактику перехода заболеваний в хронические формы","устранение факторов риска возникновения заболевания","сохранение здоровья у людей из групп риска, подверженных неблагоприятному воздействию факторов риска","максимально возможная компенсация утраченных жизненных функций"],c:3,e:"Компенсация утраченных функций."},
+{t:"Профилактика",q:"задачами вторичной профилактики заболеваний является",a:["предупреждение неблагоприятного влияния погодных условий на здоровье","сохранение и развитие условий, способствующих улучшению здоровья","предупреждение прогрессирования заболевания, его обострений, осложнений","формирование потребности изменения приоритетов в жизни"],c:2,e:"Предупреждение прогрессирования."},
+{t:"Педиатрия",q:"за первый год жизни длина тела здорового ребенка увеличивается в среднем на (___см)",a:["12-15","25-30","15-20","20-25"],c:3,e:"20-25 см."},
+{t:"Педиатрия",q:"для ребенка в возрасте одного года является нормой",a:["закрытый большой родничок","рост 65 см","масса тела 8,0 кг","окружность головы 40 см"],c:0,e:"Закрытый большой родничок."},
+{t:"Педиатрия",q:"основной принцип рационального вскармливания детей первого года жизни заключается в",a:["кормлении кисломолочными смесями","как можно более раннем использовании соков для коррекции питания","кормлении грудным молоком","тщательной термической обработке пищевых продуктов"],c:2,e:"Грудное молоко."},
+{t:"Педиатрия",q:"костная ткань у детей преддошкольного и дошкольного возраста отличается от костной ткани взрослых",a:["большим содержанием минеральных веществ","большим содержанием воды","большей плотностью","большей ломкостью"],c:1,e:"Больше воды."},
+{t:"Педиатрия",q:"к особенностям дыхания детей преддошкольного и дошкольного возраста относится",a:["произвольное изменение частоты дыхательных движений","переход на диафрагмальный тип дыхания","зависимость частоты дыхательных движений от физической нагрузки","уменьшение частоты дыхательных движений"],c:3,e:"ЧДД уменьшается с возрастом."},
+{t:"Право",q:"с письменного согласия гражданина или его законного представителя разглашение врачебной тайны допускается",a:["только в целях осуществления уполномоченными федеральными органами исполнительной власти контроля за качеством и безопасностью медицинской деятельности","только в целях проведения медицинского обследования и лечения гражданина, который в результате своего состояния не способен выразить свою волю","в целях медицинского обследования и лечения пациента, проведения научных исследований, их опубликования в научных изданиях, использования в учебном процессе и в иных целях","только в целях информирования представителей страховых медицинских организаций"],c:2,e:"Лечение, наука, обучение."},
+{t:"Право",q:"врачебную тайну составляют",a:["сведения о состоянии здоровья и диагнозе гражданина, обратившегося за медицинской помощью и сведения о состоянии здоровья близких родственников пациента","только сведения о состоянии здоровья и диагнозе гражданина, обратившегося за медицинской помощью и иные сведения, полученные при его медицинском обследовании и лечении","сведения о факте обращения гражданина за оказанием медицинской помощи, состоянии его здоровья и диагнозе, иные сведения, полученные при его медицинском обследовании и лечении","только сведения о состоянии здоровья и диагнозе гражданина, обратившегося за медицинской помощью и сведения о состоянии здоровья законных представителей пациента"],c:2,e:"Факт обращения, здоровье, диагноз и иные сведения."},
+{t:"Геронтология",q:"для профилактики травматизма пожилому человеку рекомендуется",a:["носить обувь на низком каблуке","носить обувь с высоким голенищем","носить обувь на высоком каблуке","носить обувь без каблука"],c:0,e:"Низкий каблук."},
+{t:"Геронтология",q:"при возрастной эмфиземе у человека возможны проблемы, связанные с",a:["питанием","дыханием","питьём","выделениями"],c:1,e:"Дыхание."},
+{t:"Анатомия",q:"наиболее выраженные отличия костно-мышечной системы у мужчин и женщин наблюдаются в",a:["соотношении минеральных и органических веществ костной ткани","строении трубчатых костей","строении таза","строении мышц"],c:2,e:"Строение таза."},
+{t:"ССС",q:"к немодифицируемым факторам риска развития сердечно-сосудистых заболеваний относится",a:["наследственная предрасположенность","курение табака","нерациональное питание","гиподинамия"],c:0,e:"Наследственность."},
+{t:"Педиатрия",q:"частота дыхательных движений у взрослого здорового человека в покое составляет в минуту",a:["16-20","25-30","35-40","45-50"],c:0,e:"16-20."},
+{t:"Педиатрия",q:"период детства продолжается",a:["от рождения до 14 лет","от рождения до 17 лет","от рождения до 15 лет","от рождения до 18 лет"],c:3,e:"До 18 лет."},
+{t:"ССС",q:"к факторам риска развития ишемической болезни сердца у пожилых людей относятся",a:["гипохолестеринемия, гепатоз","сахарный диабет, ожирение","пониженная масса тела, гипотония","высокий уровень билирубина и ферментов в крови"],c:1,e:"Сахарный диабет, ожирение."},
+{t:"Питание",q:"энергетическая ценность суточного рациона питания для людей старшего возраста должна составлять (__ккал)",a:["1700-1900","2000-2300","2800-3000","3000-3200"],c:0,e:"1700-1900."},
+{t:"Урология",q:"увеличение ночного диуреза называется",a:["дизурией","полиурией","пиурией","никтурией"],c:3,e:"Никтурия."},
+{t:"Анатомия",q:"динамометрия оценивает силу мышц",a:["ног","спины","кисти","туловища"],c:2,e:"Кисти."},
+{t:"Лаборатория",q:"кал для исследования на яйца гельминтов и простейшие направляют в лабораторию",a:["клиническую","бактериологическую","иммунологическую","радиоизотопной диагностики"],c:0,e:"Клиническую."},
+{t:"Урология",q:"пациентам с хронической почечной недостаточностью и анурией проводится",a:["паранефральная блокада","переливание крови","цистостомия","гемодиализ"],c:3,e:"Гемодиализ."},
+{t:"Лаборатория",q:"мазок из гнойной раны для исследования на флору и чувствительность к антибиотикам направляется в лабораторию",a:["вирусологическую","клиническую","бактериологическую","биохимическую"],c:2,e:"Бактериологическую."},
+{t:"Диагностика",q:"к рентгенологическому методу диагностики относится",a:["электрокардиография","ультразвуковое исследование","спирография","компьютерная томография"],c:3,e:"КТ."},
+{t:"Инфекции",q:"при выявлении инфекционного заболевания экстренное извещение направляют в",a:["отделение полиции","роспотребнадзор","родственникам пациента","миграционную службу"],c:1,e:"Роспотребнадзор."},
+{t:"Инфекции",q:"при подозрении на шигеллез анализ кала направляется в лабораторию",a:["вирусологическую","биохимическую","клиническую","бактериологическую"],c:3,e:"Бактериологическую."},
+{t:"Педиатрия",q:"при рахите в основном происходит нарушение",a:["жирового обмена","обмена железа","фосфорно-кальциевого обмена","углеводного обмена"],c:2,e:"Фосфорно-кальциевого."},
+{t:"Педиатрия",q:"к паратрофии относятся состояния",a:["с избытком массы тела и роста более 10%","с избытком массы тела от 5 до 9%","с дефицитом массы тела более 10%","с избытком массы тела более 10%"],c:3,e:"Избыток массы >10%."},
+{t:"Педиатрия",q:"у ребенка 5 лет в покое нормальная частота сердечных сокращений составляет (в мин)",a:["60","80","100","120"],c:2,e:"100."},
+{t:"Педиатрия",q:"основное проявление кандидозного стоматита",a:["боль при глотании и увеличение лимфоидной ткани","молочный струп на лице","язвочки на слизистой полости рта","творожистые высыпания на слизистой полости рта"],c:3,e:"Творожистые высыпания."},
+{t:"Педиатрия",q:"характер кашля при ларинготрахеите",a:["приступообразный","продуктивный, влажный","сухой, навязчивый","грубый, «лающий»"],c:3,e:"«Лающий»."},
+{t:"Пульмонология",q:"наиболее частым возбудителем пневмонии является",a:["пневмококк","вирус","микоплазма","стафилококк"],c:0,e:"Пневмококк."},
+{t:"Пульмонология",q:"заболеванием, характеризующимся развитием воспаления в расширенных бронхах является",a:["бронхоэктатическая болезнь","абсцесс легкого","крупозная пневмония","экссудативный плеврит"],c:0,e:"Бронхоэктазы."},
+{t:"ССС",q:"при атеросклерозе поражаются",a:["аорта и крупные артерии","венулы и крупные вены","соединительная ткань и суставы","капилляры"],c:0,e:"Аорта и крупные артерии."},
+{t:"Пульмонология",q:"при приступе бронхиальной астмы выделяется",a:["«ржавая» мокрота","большое количество гнойной мокроты","мокрота в виде «малинового желе»","небольшое количество вязкой стекловидной мокроты"],c:3,e:"Вязкая стекловидная мокрота."},
+{t:"Пульмонология",q:"пациент выделяет мокроту по утрам полным ртом при",a:["экссудативном плеврите","бронхоэктатической болезни","крупозной пневмонии","бронхиальной астме"],c:1,e:"Бронхоэктатическая болезнь."},
+{t:"Пульмонология",q:"воспаление целой доли легкого наблюдается при",a:["остром бронхите","крупозной пневмонии","бронхиальной астме","сухом плеврите"],c:1,e:"Крупозная пневмония."},
+{t:"ССС",q:"основным признаком ревмокардита является",a:["снижение аппетита","головная боль","боль в области сердца","слабость"],c:2,e:"Боль в области сердца."},
+{t:"ССС",q:"при стабильной стенокардии часто появляется",a:["головная боль","выбухание вен шеи","удушье","острая боль в сердце"],c:3,e:"Острая боль в сердце."},
+{t:"ССС",q:"главным признаком типичного течения инфаркта миокарда является",a:["низкое артериальное давление","боль за грудиной продолжительностью более 20 минут","брадикардия или тахикардия","холодный пот и резкая слабость"],c:1,e:"Боль >20 минут."},
+{t:"Гастроэнтерология",q:"ведущими причинами возникновения язвенной болезни являются",a:["орви, переохлаждение","переохлаждение, переутомление","стресс, хеликобактерная инфекция","гиповитаминоз, переутомление"],c:2,e:"Стресс и H. pylori."},
+{t:"Гастроэнтерология",q:"при желудочном кровотечении кал бывает",a:["дегтеобразный","жирный","обесцвеченный","кровянистый"],c:0,e:"Мелена."},
+{t:"Гастроэнтерология",q:"потенциальной проблемой пациента при циррозе печени является",a:["желтуха","пищеводное кровотечение","снижение аппетита","кожный зуд"],c:1,e:"Пищеводное кровотечение."},
+{t:"Хирургия",q:"ограниченное скопление гноя в тканях",a:["флегмона","гематома","абсцесс","атерома"],c:2,e:"Абсцесс."},
+{t:"Травматология",q:"абсолютным признаком перелома костей является",a:["деформация мягких тканей","отек","деформация сустава","патологическая подвижность костных отломков"],c:3,e:"Патологическая подвижность."},
+{t:"Хирургия",q:"рана является проникающей, если",a:["повреждены только кожа и подкожная клетчатка","в ней находится инородное тело","повреждены мягкие ткани и пограничная серозная оболочка","повреждены мышцы и кости"],c:2,e:"Повреждена серозная оболочка."},
+{t:"Хирургия",q:"местный симптом рожистого воспаления",a:["гиперемия кожи с четкими границами","разлитое покраснение кожи","подергивание мышц","инфильтрация с цианотичным оттенком кожи"],c:0,e:"Гиперемия с чёткими границами."},
+{t:"Инфекции",q:"основной причиной возникновения пищевой токсикоинфекции является",a:["проникновение в организм токсигенных микроорганизмов","проникновение в организм непатогенной микрофлоры","нарушение личной гигиены","употребление ядохимикатов с продуктами"],c:0,e:"Токсигенные микроорганизмы."},
+{t:"Инфекции",q:"сыпной тиф характеризуется",a:["постепенным началом болезни","наличием гепатолиенального синдрома","высокой лихорадкой длительностью до 7-10 дней","полиаденопатией"],c:1,e:"Гепатолиенальный синдром."},
+{t:"Инфекции",q:"источниками инфекции при бешенстве являются",a:["собаки, лисы, кошки, волки","утки, гуси","иксодовые клещи","полевые мыши"],c:0,e:"Собаки, лисы, кошки, волки."},
+{t:"Инфекции",q:"назовите механизм передачи шигеллеза",a:["воздушно-пылевой","воздушно-капельный","парентеральный","контактно-бытовой"],c:3,e:"Контактно-бытовой."},
+{t:"Инфекции",q:"укажите основной механизм передачи гепатита а",a:["фекально-оральный","аэрогенный","половой","вертикальный"],c:0,e:"Фекально-оральный."},
+{t:"Инфекции",q:"к антропозоонозной инфекции относится",a:["сальмонеллез, холера","грипп, корь, рожа свиней","куриная холера, грипп","сибирская язва, бешенство"],c:3,e:"Сибирская язва, бешенство."},
+{t:"Дерматология",q:"для опоясывающего лишая характерно",a:["невралгические боли","разлитая гиперемия кожных покровов","зуд в ночное время","отрубевидное шелушение"],c:0,e:"Невралгические боли."},
+{t:"Пульмонология",q:"основные ранние симптомы туберкулеза легких",a:["лихорадка, кашель с гнойной мокротой","одышка, «ржавая» мокрота","приступ удушья, стекловидная мокрота","длительный субфебрилитет, покашливание"],c:3,e:"Субфебрилитет, покашливание."},
+{t:"Педиатрия",q:"пятна бельского-филатова-коплика появляются на",a:["слизистой оболочке щек","туловище","конечностях","лице"],c:0,e:"Слизистая щёк."},
+{t:"Хирургия",q:"признаки нагноения послеоперационной раны",a:["побледнение краев","гиперемия, отек, усиление боли","промокание повязки кровью","выхождение кишечных петель под кожу"],c:1,e:"Гиперемия, отёк, боль."},
+{t:"Хирургия",q:"характеристика резаной раны",a:["края неровные, зияет","большая глубина, точечное входное отверстие","края неровные, вокруг кровоизлияние","края ровные, зияет"],c:3,e:"Края ровные."},
+{t:"Неврология",q:"для болезни паркинсона характерно",a:["нарушение координации","тремор кистей","умственная деградация","параличи конечностей"],c:1,e:"Тремор кистей."},
+{t:"Психиатрия",q:"наиболее общий симптом шизофрении",a:["отвлекаемость","амбулаторный автоматизм","маниакальное возбуждение","отгороженность, отрыв от реальности, погружение в мир собственных переживаний"],c:3,e:"Отгороженность, аутизм."},
+{t:"Офтальмология",q:"причиной возникновения поллинозного (сенного) конъюнктивита является",a:["инфекция","травма","гиповитаминоз","аллергия"],c:3,e:"Аллергия."},
+{t:"Офтальмология",q:"для открытоугольной глаукомы характерны",a:["острые приступы повышения внутриглазного давления","радужные круги вокруг источника света","выраженные распирающие боли в глазу","постепенное безболезненное падение зрения"],c:3,e:"Постепенное падение зрения."},
+{t:"Хирургия",q:"симптом, характерный для газовой гангрены",a:["опистотонус","симптом «тугой повязки»","судорожное сокращение поперечнополосатых мышц","стихание болей в ране"],c:1,e:"Симптом «тугой повязки»."},
+{t:"Пульмонология",q:"обструктивный синдром — это",a:["утолщение альвеоло-капиллярной мембраны","нарушение растяжимости легочной ткани","нарушение проходимости воздухоносных путей","нарушение вентиляционно-перфузионных отношений"],c:3,e:"Нарушение проходимости."},
+{t:"Фармакология",q:"при бронхиальной астме применяют",a:["сальбутамол","пропранолол (анаприлин)","метопролол","бисопролол"],c:0,e:"Сальбутамол."},
+{t:"Фармакология",q:"снотворное средство",a:["налоксон","пирацетам","нитразепам","ибупрофен"],c:2,e:"Нитразепам."},
+{t:"Фармакология",q:"к блокаторам кальциевых каналов относится",a:["верапамил","метопролол","эналаприл","лозартан"],c:0,e:"Верапамил."},
+{t:"Фармакология",q:"к группе нитратов, применяемых при ибс, относится",a:["верапамил","ивабрадин","триметазидин","нитроглицерин"],c:3,e:"Нитроглицерин."},
+{t:"Анатомия",q:"гонадотропный гормон вырабатывается в",a:["гипофизе","надпочечниках","гипоталамусе","яичниках"],c:0,e:"Гипофиз."},
+{t:"Анатомия",q:"к добавочному скелету тела человека относятся",a:["ребра и грудина","кости черепа","позвонки","кости верхних конечностей"],c:3,e:"Кости верхних конечностей."},
+{t:"Анатомия",q:"к отделу толстого кишечника относится",a:["тощая кишка","подвздошная кишка","ободочная кишка","двенадцатиперстная кишка"],c:2,e:"Ободочная кишка."},
+{t:"Право",q:"в случае возникновения конфликта интересов медицинский работник обязан проинформировать об этом в письменной форме",a:["руководителя медицинской организации, в которой он работает","федеральный орган исполнительной власти в сфере управления здравоохранением","органы прокуратуры","федеральную службу по надзору в сфере защиты прав потребителей и благополучия человека"],c:0,e:"Руководителя медорганизации."},
+{t:"Педиатрия",q:"при уходе за ребенком с бронхиальной астмой к деятельности медицинской сестры относится",a:["создание возвышенного положения","назначение диеты","введение лекарственных препаратов ингаляционным способом","организация досуга ребенка"],c:2,e:"Ингаляционное введение."},
+{t:"Педиатрия",q:"к клиническим симптомам железодефицитной анемии у ребенка относятся",a:["бледность, ломкость ногтей, тусклые волосы, плохой аппетит, извращение вкуса","гиперемия лица, ускоренный рост волос","бледность, ломкость ногтей и волос, увеличение селезенки, геморрагическая сыпь","бледность, носовые кровотечения, извращение вкуса, поражение суставов"],c:0,e:"Бледность, ломкость ногтей, извращение вкуса."},
+{t:"Педиатрия",q:"зуд в перианальной области является признаком",a:["описторхоза","энтеробиоза","аскаридоза","трихоцефалеза"],c:1,e:"Энтеробиоз."},
+{t:"Педиатрия",q:"гематурия, гипертонический и отечный синдромы у детей характерны для",a:["пиелонефрита","цистита","гломерулонефрита","нефроптоза"],c:2,e:"Гломерулонефрит."},
+{t:"Пульмонология",q:"комплекс терапевтических мероприятий, направленный на очищение дыхательных путей от слизи и мокроты включает",a:["лечебную физкультуру","постуральный дренаж","проведение ингаляций","постановку горчичников на грудную клетку"],c:1,e:"Постуральный дренаж."},
+{t:"Пульмонология",q:"основным клиническим проявлением бронхиальной астмы является",a:["одышка смешанного характера","кашель с выделением пенистой мокроты","приступ удушья с затрудненным выдохом","инспираторная одышка"],c:2,e:"Приступ удушья с затруднённым выдохом."},
+{t:"ССС",q:"при атеросклерозе артерий нижних конечностей часто появляется",a:["перемежающаяся хромота","одышка","отеки","слабость"],c:0,e:"Перемежающаяся хромота."},
+{t:"ССС",q:"при возникновении сжимающей боли за грудиной возникшей на фоне стенокардии необходимо применить",a:["кордиамин внутрь","нитроглицерин под язык","папаверин внутримышечно","мезатон внутривенно"],c:1,e:"Нитроглицерин под язык."},
+{t:"ССС",q:"при обмороке пациенту следует придать положение",a:["горизонтальное, с приподнятым головным концом","горизонтальное, без подушки","сидя с опущенными ногами","горизонтальное, с приподнятым ножным концом"],c:3,e:"С приподнятым ножным концом."},
+{t:"ССС",q:"больному с острым инфарктом миокарда необходима обязательная госпитализация",a:["через 3-е суток","на 2-е сутки","в первый час","для профилактического лечения"],c:2,e:"В первый час."},
+{t:"ССС",q:"появление на фоне гипертонического криза обильной пенистой розовой мокроты является проявлением",a:["крупозной пневмонии","бронхиальной астмы","отека легких","легочного кровотечения"],c:2,e:"Отёк лёгких."},
+{t:"Гастроэнтерология",q:"при желудочном кровотечении у пациента отмечается",a:["рвота в виде кофейной гущи","изжога","дегтеобразный стул","рвота пищей, съеденной накануне"],c:0,e:"Рвота «кофейной гущей»."},
+{t:"Гематология",q:"обязательное исследование при лейкозе",a:["узи печени","стернальная пункция","биохимический анализ крови","пункция лимфоузла"],c:1,e:"Стернальная пункция."},
+{t:"Эндокринология",q:"при гипергликемической или кетоацидотической коме необходимо подготовить к введению",a:["гепарин","клофелин","папаверина гидрохлорид","инсулин короткого действия"],c:3,e:"Инсулин короткого действия."},
+{t:"Онкология",q:"паллиативное лечение рака желудка проводится при",a:["при наличии кровотечения","на ранних стадиях","при отсутствии метастазов","диагностике iv стадии болезни"],c:3,e:"IV стадия."},
+{t:"Урология",q:"пациенту с острым гломерулонефритом необходимо соблюдать",a:["строгий постельный режим в течение 2 месяцев","строгий постельный режим в течение 3-4 недель","палатный режим","постельный режим"],c:1,e:"Строгий постельный 3-4 недели."},
+{t:"Гастроэнтерология",q:"внепеченочные признаки хронического гепатита",a:["сосудистые звездочки","лакированный язык","узловая эритема","ногти в виде «часовых стекол», пальцы в виде «барабанных палочек»"],c:0,e:"Сосудистые звёздочки."},
+{t:"Инфекции",q:"увеличение затылочных и заднешейных лимфатических узлов — характерный симптом",a:["ангины","хронического тонзиллита","ветряной оспы","краснухи"],c:3,e:"Краснуха."},
+{t:"Инфекции",q:"пятнисто-папулезная сыпь характерна для",a:["менингококковой инфекции","ветряной оспы","кори","стафилококковой инфекции"],c:2,e:"Корь."},
+{t:"Инфекции",q:"при подозрении на сибирскую язву персонал надевает",a:["противочумные костюмы","маски","халаты, застегивающиеся сзади","второй халат"],c:0,e:"Противочумный костюм."},
+{t:"Педиатрия",q:"обследования, которые проводят 3-х месячному здоровому ребенку в поликлинике",a:["анализ мочи по нечипоренко и общий анализ крови","клинический анализ крови и общий анализ мочи","клинический анализ крови и определение фракций холестерина в сыворотки крови","тест толерантности к глюкозе и общий анализ мочи"],c:1,e:"Клинический анализ крови и общий анализ мочи."},
+{t:"Педиатрия",q:"при угрозе стеноза гортани у ребенка с ларинготрахеитом вне медицинской организации требуется",a:["выполнение физиотерапевтических процедур","направление в поликлинику","проведение оксигенотерапии","срочная госпитализация"],c:3,e:"Срочная госпитализация."},
+{t:"Пульмонология",q:"пальцы в виде «барабанных палочек» и ногти в виде «часовых стекол» встречаются при",a:["острых заболеваниях дыхательной системы","хронических заболеваниях дыхательной системы","острых заболеваниях пищеварительной системы","хронических заболеваниях пищеварительной системы"],c:1,e:"Хронические заболевания дыхательной системы."},
+{t:"Гастроэнтерология",q:"для выявления заболеваний органов желудочно-кишечного тракта необходимо провести",a:["рентгенографию органов грудной клетки","фиброгастроскопию","ультразвуковое исследование органов малого таза","эхокардиографию"],c:1,e:"ФГДС."},
+{t:"ССС",q:"в первые дни при остром инфаркте миокарда необходимо соблюдать режим",a:["постельный","строгий постельный","палатный","общий"],c:1,e:"Строгий постельный."},
+{t:"Гастроэнтерология",q:"при хроническом гастрите в рацион питания включают продукты из злаков, содержащие",a:["витамины группы в","растительную клетчатку","углеводы","микроэлементы"],c:0,e:"Витамины группы B."},
+{t:"Пульмонология",q:"подготовка пациента к сбору мокроты на общий анализ при хроническом бронхите включает",a:["полоскание рта кипяченой водой","полоскание рта спиртом","полоскание рта раствором фурацилина","полоскание рта раствором гидрокарбоната натрия"],c:0,e:"Кипячёная вода."},
+{t:"Эндокринология",q:"для диагностики заболеваний щитовидной железы необходимо определить в крови",a:["гормоны т3, т4, ттг","гемоглобин, цветовой показатель","лейкоциты, соэ","инсулин, глюкагон"],c:0,e:"Т3, Т4, ТТГ."},
+{t:"Урология",q:"пробой зимницкого при заболеваниях почек в моче определяют",a:["количество форменных элементов, бактерий","плотность и диурез","наличие уробилина, желчных пигментов","количество сахара, ацетона"],c:1,e:"Плотность и диурез."},
+{t:"Акушерство",q:"обследование женщин при поступлении на медицинский аборт включает",a:["исследование крови на холестерин","анализ крови на rw, вич-инфекцию","анализ мочи по нечипоренко","кольпоскопию"],c:1,e:"RW, ВИЧ."},
+{t:"Геронтология",q:"независимое сестринское вмешательство при недержании мочи у лиц пожилого и старческого возраста",a:["катетеризация мочевого пузыря","резкое ограничение жидкости","резкое ограничение соли","обеспечение мочеприемником"],c:3,e:"Мочеприёмник."},
+{t:"Неврология",q:"при транспортировке пациента с геморрагическим инсультом необходимо",a:["приподнять ноги","избегать изменений положения головы","часто менять положение головы и туловища","убрать из-под головы подушку"],c:1,e:"Избегать изменения положения головы."},
+{t:"Травматология",q:"при уходе за пациентом с гипсовой повязкой необходимо",a:["следить за соблюдением диеты","содержать пациента в тепле","следить за кровоснабжением поврежденной конечности","следить за активностью пациента"],c:2,e:"Контроль кровоснабжения."},
+{t:"Травматология",q:"абсолютным признаком при переломе костей нижних конечностей является",a:["патологическая подвижность костных отломков","деформация сустава","отечность места повреждения","боль"],c:0,e:"Патологическая подвижность."},
+{t:"Хирургия",q:"независимое вмешательство в послеоперационном периоде",a:["назначение пациенту рациональной диеты","инъекции антибактериальных препаратов","смена дренажей","оказание помощи пациентам в самообслуживании"],c:3,e:"Помощь в самообслуживании."},
+{t:"Травматология",q:"помощь пациенту с отморожением вне медицинской организации включает",a:["горячее питье, термоизоляционная повязка","горячее питье, полуспиртовый компресс","растирание пораженного участка подручными средствами","горячее питье, растирание пораженного участка"],c:0,e:"Горячее питьё, термоизоляционная повязка."},
+{t:"Хирургия",q:"симптомы, указывающие на скопление крови в плевральной полости",a:["кровохарканье","алая пятнистая кровь из полости рта","рвота «кофейной гущей»","отставание больной стороны при экскурсии грудной клетки и притупление перкуторного звука"],c:3,e:"Отставание стороны + притупление."},
+{t:"Хирургия",q:"сестринская помощь при кровотечении из бедренной артерии предполагает",a:["наложение артериального жгута выше места повреждения","тампонаду раны","применение гемостатической губки","наложение давящей повязки"],c:0,e:"Жгут выше места повреждения."},
+{t:"Хирургия",q:"симптом, характерный для нагноения послеоперационной раны",a:["побледнение краев раны","гиперемия, отек, усиление боли","промокание повязки кровью","гематома"],c:1,e:"Гиперемия, отёк, боль."},
+{t:"Травматология",q:"симптом перелома шейки бедренной кости",a:["крепитация большеберцовой кости","симптом «прилипшей пятки»","крепитация в области нижней трети бедра","крепитация в области малоберцовой кости"],c:1,e:"Симптом «прилипшей пятки»."},
+{t:"Хирургия",q:"зависимое сестринское вмешательство при фурункулезе",a:["введение антибиотиков","обучение пациента принципам рационального питания","обеспечение приема жидкости","обеспечение гигиены кожи"],c:0,e:"Введение антибиотиков."},
+{t:"Хирургия",q:"у пациента с травматическим шоком iii степени отмечается",a:["возбуждение","головная боль","резкое снижение артериального давления","повышение артериального давления"],c:2,e:"Резкое снижение АД."},
+{t:"Стерилизация",q:"режим стерилизации в воздушном стерилизаторе",a:["температура - 100°с 40 мин","температура - 100°с 60 мин","температура - 120°с 40 мин","температура - 180°с 60 мин"],c:3,e:"180°C — 60 мин."},
+{t:"Этика",q:"компетентность в деятельности медицинской сестры означает",a:["наличие знаний и опыта, необходимых для эффективной профессиональной деятельности","сохранение сведений о пациенте","подчинение старшему по должности младшему","организация образа жизни пациентов, способствующую его выздоровлению"],c:0,e:"Знания и опыт."},
+{t:"Стерилизация",q:"режим стерилизации инструментария многоразового использования в паровом стерилизаторе",a:["180 градусов °с, 3 атм, 20 минут","120 градусов °с, 4 атм, 20 минут","132 градуса °с, 2 атм, 20 минут","120 градусов °с, 1 атм, 20 минут"],c:2,e:"132°C, 2 атм, 20 мин."},
+{t:"Уход",q:"положение фаулера предполагает размещение пациента в постели",a:["полусидя, с приподнятым изголовьем кровати под углом 25-30 градусов","на боку, руки согнуты в локтевых суставах","полулёжа, с приподнятым изголовьем кровати под углом 45-60 градусов","промежуточное положение между положением лёжа на боку и лёжа на животе"],c:2,e:"Полулёжа, 45-60°."},
+{t:"Уход",q:"санитарная обработка пациента в приёмном отделении включает",a:["осмотр на педикулёз и чесотку, дезинсекцию, ванну или душ, обтирание, переодевание в больничную одежду","дезинсекцию, ванну или душ, антропометрию","осмотр на педикулёз и чесотку, дезинсекцию, ванну или душ, транспортировка в лечебное отделение","осмотр на педикулёз и чесотку, дезинфекция вещей больного"],c:0,e:"Осмотр, дезинсекция, ванна, переодевание."},
+{t:"Уход",q:"пульс чаще всего исследуют на",a:["подколенной артерии","локтевой артерии и аорте","брюшной аорте и мозговой артерии","лучевой и сонной артерии"],c:3,e:"Лучевая и сонная."},
+{t:"Уход",q:"при критическом падении температуры артериальное давление",a:["не изменяется","повышается незначительно","резко повышается","снижается"],c:3,e:"Снижается."},
+{t:"Уход",q:"температура тела 37,0º - 37,9ºс называется",a:["фебрильной","субфебрильной","пиретической","гиперпиретической"],c:1,e:"Субфебрильная."},
+{t:"Уход",q:"положение симса предполагает размещение пациента в постели",a:["промежуточное положение, между положением лёжа на боку и лёжа на животе","полулёжа, с приподнятым изголовьем кровати под углом 45-60 градусов","полусидя, с приподнятым изголовьем кровати под углом 25-30 градусов","на боку, руки согнуты в локтевых суставах"],c:0,e:"Промежуточное между боком и животом."},
+{t:"Уход",q:"сестринские вмешательства во 2 периоде лихорадки",a:["холодный примочка, тёплые ножные ванны","холодный компресс, тёплое питьё","применение жаропонижающих препаратов разных форм","использование грелки к ногам, горячий чай"],c:1,e:"Холодный компресс, тёплое питьё."},
+{t:"Уход",q:"признаки 3-й стадии пролежней",a:["некроз кожи и подкожной клетчатки","мацерация кожи","покраснение кожи с синюшным оттенком","образование пузырей и язв"],c:3,e:"Пузыри и язвы."},
+{t:"Диагностика",q:"функциональный метод исследования дыхательной системы",a:["флюорография","бронхоскопия","спирография","бронхография"],c:2,e:"Спирография."},
+{t:"Уход",q:"кишечник после масляной клизмы опорожняется через (__час.)",a:["4","2","6-8","10-12"],c:2,e:"6-8 часов."},
+{t:"Урология",q:"показанием к катетеризации мочевого пузыря является",a:["недержание мочи","острая задержка мочи более 6-ти часов","задержка мочеиспускания, вызванная травмой мочеиспускательного канала","появление отеков"],c:1,e:"Острая задержка >6 часов."},
+{t:"Лаборатория",q:"цель исследования мочи по нечипоренко",a:["определение суточного диуреза","определение функционального состояния почек","определение количества форменных элементов осадка мочи","определение микрофлоры мочи"],c:2,e:"Форменные элементы в 1 мл."},
+{t:"Диагностика",q:"электрокардиография — это",a:["графическая запись электрических явлений, возникающих при работе сердца","исследование сердца при помощи ультразвука","графическая запись звуков, возникающих при работе сердца","выслушивание сердца при помощи фонендоскопа"],c:0,e:"Запись электрических явлений."},
+{t:"Фармакология",q:"в качестве антиоксиданта при нарушениях мозгового и коронарного кровообращения применяют",a:["амиодарон","дипиридамол","прокаинамид","мексидол"],c:3,e:"Мексидол."},
+{t:"Фармакология",q:"к группе лекарственных препаратов, обладающих гепатопротекторным действием можно отнести",a:["эссенциальные фосфолипиды (эссенциале н)","мебеверин (дюспаталин)","панкреатин (фестал)","дротаверин (но-шпа)"],c:0,e:"Эссенциале Н."},
+{t:"Акушерство",q:"сперматозоиды после проникновения в матку и трубы сохраняют способность к оплодотворению в течение",a:["24-48 часов","6-12 часов","3-5 суток","10 суток"],c:0,e:"24-48 часов."},
+{t:"Право",q:"подписывать согласие на медицинское вмешательство в отношении ребенка, не достигшего 15 лет, имеют право",a:["педагоги, воспитатели","любой близкий родственник","только мама ребенка","один из родителей ребенка или законный представитель"],c:3,e:"Один из родителей / законный представитель."},
+{t:"Пульмонология",q:"признаком, характерным для экспираторной одышки, является",a:["затруднение вдоха и выдоха","затруднение вдоха","затруднение выдоха","шумный вдох"],c:2,e:"Затруднение выдоха."},
+{t:"Уход",q:"пульсовое давление — так называется",a:["напряжение пульса","разница между систолическим и диастолическим давлением","сумма систолического и диастолического давления","аритмичный пульс"],c:1,e:"Разница сист. и диаст."},
+{t:"Уход",q:"показанием к проведению искусственного кормления через гастростому является",a:["бессознательное состояние, переломы челюстей","непроходимость пищевода, опухоли, травмы, ожоги пищевода","нарушение глотания, отсутствие рвотного рефлекса","послеоперационный период"],c:1,e:"Непроходимость пищевода."},
+{t:"Инфекции",q:"санитарно-противоэпидемический режим — это",a:["комплекс мероприятий, направленных на предупреждение возникновения и распространения инфекционных заболеваний","уничтожение микроорганизмов в окружающей среде","режим, который устанавливается в отделении","комплекс мероприятий, направленный на выполнение дезинфекции в медицинской организации"],c:0,e:"Предупреждение инфекций."},
+{t:"Уход",q:"ритм пульса определяют по",a:["интервалу между пульсовыми волнами","силе, с которой нужно прижать лучевую артерию чтобы полностью прекратились ее пульсовые колебания","наполнению артерии кровью","числу пульсовых волн за 1 минуту"],c:0,e:"Интервал между волнами."},
+{t:"Эндокринология",q:"при сахарном диабете происходит нарушение эндокринной функции",a:["поджелудочной железы","печени","гипофиза","щитовидной железы"],c:0,e:"Поджелудочная железа."},
+{t:"Пульмонология",q:"плевральную пункцию проводят с целью",a:["для удаления воздуха из плевральной полости","только удаления жидкости из плевральной полости и взятия её на бактериологическое исследование","только введения в полость лекарственных препаратов","удаления жидкости из плевральной полости, взятия её на бактериологическое исследование, введения в полость лекарственных препаратов"],c:3,e:"Удаление, бак. исследование, введение."},
+{t:"Диагностика",q:"бронхоскопия относится к методам исследования",a:["рентгенологическим","лабораторным","эндоскопическим","радиоизотопным"],c:2,e:"Эндоскопический."},
+{t:"Гастроэнтерология",q:"тюбаж назначается с целью",a:["подготовки к холецистографии","промывания гайморовых пазух","промывания желчного пузыря","промывания желудка"],c:2,e:"Промывание желчного пузыря."},
+{t:"Реанимация",q:"реанимация — это",a:["комплекс лечебных мероприятий, направленных на восстановление жизнедеятельности организма","разновидность несчастных случаев у детей","угнетение жизненных функций","совокупность неотложных состояний"],c:0,e:"Восстановление жизнедеятельности."},
+{t:"Реанимация",q:"необратимый этап умирания организма",a:["предагония","клиническая смерть","агония","биологическая смерть"],c:3,e:"Биологическая смерть."},
+{t:"Реанимация",q:"длительность периода клинической смерти",a:["3-6 минут","1-2 минуты","10-12 минут","более 20 минут"],c:0,e:"3-6 минут."},
+{t:"Реанимация",q:"показания к проведению сердечно-легочной реанимации",a:["отсутствие сознания","отсутствие сознания, дыхания и сердечной деятельности","резкое падение артериального давления","резкое повышение артериального давления"],c:1,e:"Нет сознания, дыхания, кровообращения."},
+{t:"Реанимация",q:"соотношение компрессий на грудину и дыханий при проведении реанимации одним спасателем",a:["на 30 компрессий - 2 вдоха","на 2 вдоха-15 компрессий","на 1 вдох-5 компрессий","на 3 вдоха-6 компрессий"],c:0,e:"30:2."},
+{t:"Реанимация",q:"признак острой кровопотери",a:["повышение температуры тела","слабый частый пульс","повышения артериального давления","гиперемия кожных покровов"],c:1,e:"Слабый частый пульс."},
+{t:"Реанимация",q:"признак эффективности реанимационных мероприятий",a:["отсутствие экскурсии грудной клетки","появление пульсовой волны на сонной артерии, сужение зрачков","расширенные зрачки","отсутствие пульсовой волны на сонной артерии"],c:1,e:"Пульс на сонной, сужение зрачков."},
+{t:"Реанимация",q:"основное осложнение, возникающее при проведении закрытого массажа сердца",a:["перелом ребер","перелом ключицы","повреждение трахеи","перелом позвоночника"],c:0,e:"Перелом рёбер."},
+{t:"Реанимация",q:"при проведении наружного массажа сердца ладони следует расположить",a:["в пятом межреберном промежутке слева","на верхней трети грудины","на границе верхней и средней трети грудины","на границе средней и нижней трети грудины"],c:3,e:"Граница средней и нижней трети."},
+{t:"Реанимация",q:"отсутствие дыхания — это",a:["апноэ","тахипноэ","брадипноэ","диспноэ"],c:0,e:"Апноэ."},
+{t:"Реанимация",q:"показания к прекращению реанимации",a:["отсутствие самостоятельного дыхания","отсутствие признаков эффективного кровообращения","появление признаков биологической смерти","широкие зрачки"],c:2,e:"Признаки биологической смерти."},
+{t:"Реанимация",q:"если сердечная деятельность не восстанавливается, реанимационные мероприятия можно прекратить через",a:["2 часа","3-6 минут","30 минут","15-20 минут"],c:2,e:"30 минут."},
+{t:"Реанимация",q:"достоверный признак биологической смерти",a:["прекращение дыхания","симптом «кошачьего глаза»","расширение зрачка","прекращение сердечной деятельности"],c:1,e:"Симптом «кошачьего глаза»."},
+{t:"Реанимация",q:"патологическое урежение дыхания называется",a:["брадипноэ","тахипноэ","апноэ","диспноэ"],c:0,e:"Брадипноэ."},
+{t:"Инфекции",q:"понятие эпидемический очаг подразумевает",a:["место пребывания источника инфекции с окружающей его территорией в тех пределах, в которых он способен в данной конкретной обстановке, при данной инфекции передавать заразное начало окружающим","территория, на которой осуществляется процесс взаимодействия популяции паразита и популяции хозяина","территория, на которой после отсутствия случаев инфекционных болезней в течение максимального инкубационного периода выявляется новый случай инфекционного заболевания","территория, на которой длительное время сохраняются заболевания среди диких животных"],c:0,e:"Место пребывания источника инфекции."},
+{t:"Инфекции",q:"отличительной особенностью инфекционных болезней является",a:["переход в хроническую форму","тяжесть течения","острое течение","контагиозность"],c:3,e:"Контагиозность."},
+{t:"Инфекции",q:"носительство — это такая форма взаимодействия микро- и макроорганизма, при которой",a:["микроб не вызывает патологических изменений в тканях","возникают патологические изменения в органах и тканях","характерна крайне тяжелая степень поражения тканей","происходит гибель микроорганизма"],c:0,e:"Без патологических изменений."},
+{t:"Инфекции",q:"учетной формой для изучения инфекционной заболеваемости является",a:["статистический талон уточненных диагнозов","медицинская карта амбулаторного больного","медицинская карта стационарного больного","экстренное извещение об инфекционном заболевании, пищевом, остром профессиональном отравлении"],c:3,e:"Экстренное извещение (ф. 058/у)."},
+{t:"Право",q:"группа инвалидности лицу со стойкой утратой трудоспособности устанавливается",a:["медико-социальной экспертной комиссией","клинико-экспертной комиссией","заместителем главного врача по экспертизе трудоспособности","заведующим отделением"],c:0,e:"МСЭК."},
+{t:"Профилактика",q:"фиброэзофагогастродуоденоскопию проводят на ____ этапе диспансеризации",a:["втором","первом","четвертом","третьем"],c:0,e:"Второй этап."},
+{t:"Инфекции",q:"при любом инфекционном заболевании необходимо прежде всего провести дезинфекцию",a:["посуды больного","одежды больного","выделений больного","постельного белья"],c:2,e:"Выделений больного."},
+{t:"Профилактика",q:"сухой воздух, пыль — факторы риска возникновения заболеваний",a:["органов дыхания","мочевыделительной системы","эндокринной системы","нервной системы"],c:0,e:"Органов дыхания."},
+{t:"Профилактика",q:"в соответствии с санитарными правилами продолжительность непрерывной работы взрослого пользователя персональным компьютером не должна превышать ____ часов, минимальный перерыв ______ минут",a:["3 часа 15 минут","2 часа 15 минут","4 часа 30 минут","5 часов 45 минут"],c:1,e:"2 часа, перерыв 15 минут."},
+{t:"Профилактика",q:"закаливающая процедура для организма должна заканчиваться",a:["согреванием","охлаждением","обливанием холодной водой","охлаждением стоп"],c:0,e:"Согреванием."},
+{t:"Профилактика",q:"с целью раннего выявления туберкулеза и онкозаболеваний легких проводится",a:["работа в эпидемическом очаге","флюорографическое обследование прикрепленного контингента населения","организация и проведение школ здоровья","организация и проведение вакцинации на участке"],c:1,e:"Флюорография."},
+{t:"Вакцинация",q:"общей реакцией на введение вакцины может быть",a:["отечность мягких тканей","появление гиперемии кожи","повышение температуры","небольшой инфильтрат"],c:2,e:"Повышение температуры."},
+{t:"Профилактика",q:"стратегия профилактики заболеваний характеризуется",a:["воздействием через средства массовой информации","ранней диагностикой заболеваний","снижением инвалидности","выявлением лиц с высоким уровнем факторов риска"],c:3,e:"Выявление лиц с высоким риском."},
+{t:"Гастроэнтерология",q:"при составлении пищевого рациона больному язвенной болезнью желудка рекомендуется",a:["ограничение животных жиров","разгрузочные дни","механически и химически щадящее питание","повышенное количество белка"],c:2,e:"Щадящее питание."},
+{t:"Профилактика",q:"к немодифицируемым факторам риска развития хронических неинфекционных заболеваний относится",a:["курение","возраст","гиподинамия","нерациональное питание"],c:1,e:"Возраст."},
+{t:"Профилактика",q:"основным модифицируемым фактором риска развития заболеваний дыхательной системы является",a:["возраст","курение","гиподинамия","пол"],c:1,e:"Курение."},
+{t:"Профилактика",q:"к немодифицируемым факторам риска развития сахарного диабета второго типа относится",a:["ожирение","наследственность","гиподинамия","нерациональное питание"],c:1,e:"Наследственность."},
+{t:"Профилактика",q:"первичная профилактика ревматической лихорадки заключается в",a:["диспансерном наблюдении","санаторно-курортном лечении","санации очагов инфекции","противорецидивной терапии"],c:2,e:"Санация очагов инфекции."},
+{t:"Питание",q:"пищевой рацион при сахарном диабете должен содержать",a:["большое количество белка","большое количество углеводов","ограниченное количество углеводов","ограниченное количество белков"],c:2,e:"Ограничение углеводов."},
+{t:"Профилактика",q:"эндогенным фактором риска развития ожирения является",a:["нерациональное питание","гиподинамия","интенсивные физические нагрузки","наследственная предрасположенность"],c:3,e:"Наследственная предрасположенность."},
+{t:"Профилактика",q:"нерациональное питание является основным фактором риска развития",a:["заболеваний почек","обструктивного бронхита","сердечно-сосудистых заболеваний","психических заболеваний"],c:2,e:"Сердечно-сосудистых заболеваний."},
+{t:"Профилактика",q:"роль медицинской сестры в первичной профилактике хронических неинфекционных заболеваний заключается в",a:["создании профилактических программ","проведении бесед по формированию здорового образа жизни","лечении заболеваний на ранних стадиях","предупреждении рецидива заболевания"],c:1,e:"Беседы по ЗОЖ."},
+{t:"Онкология",q:"ограничение действия канцерогенов является профилактикой заболеваний",a:["нервных","сердечно-сосудистых","эндокринных","онкологических"],c:3,e:"Онкологических."},
+{t:"Профилактика",q:"профилактикой заболеваний репродуктивной системы является",a:["лечение соматических заболеваний","высококалорийное питание","предупреждение абортов","низкокалорийное питание"],c:2,e:"Предупреждение абортов."},
+{t:"Пульмонология",q:"для оценки вероятности развития хронической обструктивной болезни легких используют",a:["тип курительного поведения","тест фогестрема","тест хорна","индекс курящего человека"],c:3,e:"Индекс курящего человека."},
+{t:"Профилактика",q:"к социально-экономическим факторам риска развития заболеваний относится",a:["качество медицинской помощи","неблагоприятные условия труда","возраст родителей","загрязнение окружающей среды"],c:1,e:"Неблагоприятные условия труда."},
+{t:"Профилактика",q:"к социально-биологическим факторам риска развития заболеваний относится",a:["качество медицинской помощи","отягощенная наследственность","условия труда","качество питания"],c:1,e:"Отягощённая наследственность."},
+{t:"Профилактика",q:"к медико-организационным факторам риска развития заболеваний относится",a:["несбалансированное питание","отягощенная наследственность","низкий материальный уровень жизни","низкий уровень доступности и качества медицинской помощи"],c:3,e:"Низкая доступность и качество медпомощи."},
+{t:"Онкология",q:"эндогенным фактором риска развития онкологических заболеваний является",a:["наследственные иммунологические дефекты","действие радиации","действие химических канцерогенов","действие инфекционных агентов"],c:0,e:"Наследственные иммунологические дефекты."},
+{t:"Онкология",q:"экзогенным фактором риска развития онкологических заболеваний является",a:["иммунологические дефекты","наследственная предрасположенность","действие химических канцерогенов","предрасполагающие заболевания"],c:2,e:"Химические канцерогены."},
+{t:"Профилактика",q:"диспансеризацию проводят",a:["постоянно действующие комиссии по организации диспансеризации","министерство здравоохранения","медицинские университеты","ведущие специалисты, главные врачи, руководители предприятий"],c:0,e:"Постоянно действующие комиссии."},
+{t:"Профилактика",q:"в проведении диспансеризации определенных групп взрослого населения различают",a:["3 этапа","4 этапа","2 этапа","6 этапов"],c:2,e:"2 этапа."},
+{t:"Вакцинация",q:"вакцинация детей против кори, краснухи, эпидемического паротита проводится по схеме",a:["только по эпидемическим показаниям","вакцинация на 3-7 день жизни, первая ревакцинация в 7 лет, вторая ревакцинация в 14 лет","первая вакцинация в 3 месяца, вторая вакцинация в 4,5 месяца, третья вакцинация в 6 месяцев","вакцинация в 12 месяцев, ревакцинация в 6 лет"],c:3,e:"12 мес. и 6 лет."},
+{t:"Вакцинация",q:"абсолютное противопоказание для введения всех видов вакцин",a:["острое респираторное вирусное заболевание","сильная реакция или поствакцинальное осложнение на предыдущее введение","переливание крови или иммуноглобулинов в анамнезе","наличие насморка без температуры"],c:1,e:"Сильная реакция на предыдущую прививку."},
+{t:"Вакцинация",q:"наиболее опасным осложнением вакцинации является",a:["повышение температуры тела до 38ºс","гиперемия на месте инъекции","анафилактический шок","местное повышение температуры"],c:2,e:"Анафилактический шок."},
+{t:"Вакцинация",q:"в день вакцинации против туберкулеза в прививочном кабинете",a:["может проводится вакцинация против полиомиелита","может проводится вакцинация против гриппа","может проводится вакцинация против кори","не проводятся другие прививки"],c:3,e:"Другие прививки не проводятся."},
+{t:"Вакцинация",q:"вакцинация против полиомиелита проводится трёхкратно с интервалом",a:["45 дней","15 дней","30 дней","60 дней"],c:0,e:"45 дней."},
+{t:"Вакцинация",q:"рубчик на месте введения бцж-вакцины появится через",a:["1-6 недель","3-6 месяцев","2-3 недели","10-12 месяцев"],c:2,e:"2-3 недели."},
+{t:"Вакцинация",q:"документ, регламентирующий схему проведения плановой вакцинации",a:["экстренное извещение об инфекционном заболевании","прививочный сертификат","приказ минздрава россии от 03.12.2012 №1006н","национальный календарь профилактических прививок"],c:3,e:"Национальный календарь."},
+{t:"Вакцинация",q:"о правильной вакцинации против туберкулеза судят по образованию рубчика размером",a:["5-8 мм","0-12 мм","2-3 мм","15-20 мм"],c:0,e:"5-8 мм."},
+{t:"Вакцинация",q:"иммунитет после перенесенной кори",a:["кратковременный, в течении 1 года","не вырабатывается","напряженный стойкий","кратковременный, в течении 2 лет"],c:2,e:"Стойкий."},
+{t:"Вакцинация",q:"для экстренной специфической профилактики столбняка вводят",a:["адск","анатоксин столбнячный","противостолбнячную вакцину","пирогенал"],c:1,e:"Столбнячный анатоксин."},
+{t:"Вакцинация",q:"первая вакцинация акдс, согласно календарю прививок, проводится в",a:["3 месяца","6 месяцев","7 месяцев","5 месяцев"],c:0,e:"3 месяца."},
+{t:"Аллергология",q:"клиническим признаком анафилактического шока является",a:["эйфория","боль в суставах","повышение артериального давления","снижение артериального давления"],c:3,e:"Снижение АД."},
+{t:"Вакцинация",q:"иммунопрофилактика заключается в",a:["проведении прививок","проведении медицинских осмотров","улучшении условий труда и отдыха","повышении материального благосостояния"],c:0,e:"Проведение прививок."},
+{t:"Профилактика",q:"медицинский скрининг для снижения влияния факторов риска и раннего выявления заболеваний, проводится путем",a:["привлечения населения к занятию физической культурой и спортом","профилактических медицинских осмотров","проведения иммунопрофилактики","проведения экологического и санитарно-гигиенического скрининга"],c:1,e:"Профилактические медосмотры."},
+{t:"Профилактика",q:"на первом этапе мониторинга факторов риска неинфекционных заболеваний проводят",a:["инструментальные исследования","физикальные исследования","лабораторные исследования","анкетирование"],c:3,e:"Анкетирование."},
+{t:"Педиатрия",q:"на первом году жизни педиатр проводит осмотр ребенка",a:["2 раза в месяц","1 раз в месяц","1 раз в полгода","1 раз в 3 месяца"],c:1,e:"1 раз в месяц."},
+{t:"Педиатрия",q:"для оценки состояния здоровья детей применяют",a:["7 групп здоровья","3 группы здоровья","4 группы здоровья","5 групп здоровья"],c:3,e:"5 групп."},
+{t:"Профилактика",q:"лица, у которых не установлены хронические неинфекционные заболевания и имеются факторы риска этих заболеваний, относятся к",a:["третьей группе здоровья","второй группе здоровья","первой группе здоровья","четвертой группе здоровья"],c:1,e:"2-я группа."},
+{t:"Профилактика",q:"диспансеризация проводится",a:["1 раз в 5 лет","1 раз в 2 года","1 раз в 3 года","2 раза в год"],c:2,e:"1 раз в 3 года."},
+{t:"Профилактика",q:"на второй этап диспансеризации направляются нуждающиеся в",a:["лечении","уточнении диагноза","углубленном профилактическом консультировании","дополнительном обследовании"],c:3,e:"Дополнительное обследование."},
+{t:"Профилактика",q:"диспансеризация проводится при наличии",a:["только информированного добровольного согласия пациента","направления врача","заключения врача","информированного добровольного согласия пациента или его законного представителя"],c:3,e:"Информированное добровольное согласие."},
+{t:"Профилактика",q:"флюорографическое обследование детям проводят в возрасте",a:["13 лет","7 лет","15 лет","10 лет"],c:2,e:"15 лет."},
+{t:"Профилактика",q:"предварительный медицинский осмотр проводят",a:["школьникам, студентам","при поступлении на работу или учебу","для раннего выявления ряда заболеваний","ежегодно"],c:1,e:"При поступлении на работу/учёбу."},
+{t:"Профилактика",q:"периодические медицинские осмотры проводят",a:["школьникам, студентам","при поступлении на работу или учебу","всем лицам, обращающимся за медицинской помощью","только работающей части населения"],c:0,e:"Школьникам и студентам."},
+{t:"Вакцинация",q:"прививки по эпидемическим показаниям проводят",a:["больным инфекционными заболеваниями","согласно национального календаря профилактических прививок","реконвалесцентам инфекционных заболеваний","проживающим на территориях с высоким риском заражения"],c:3,e:"Территории высокого риска."},
+{t:"Вакцинация",q:"реакцию манту у детей проводят начиная с возраста",a:["12 месяцев","15 лет","1 месяца","3 месяцев"],c:0,e:"12 месяцев."},
+{t:"Профилактика",q:"медицинская профилактика по отношению к населению определяется как",a:["индивидуальная, групповая, популяционная","индивидуальная и популяционная","индивидуальная и групповая","только групповая"],c:0,e:"Индивидуальная, групповая, популяционная."},
+{t:"Профилактика",q:"медико-административный карантин предусматривает",a:["изоляцию больного","запрет въезда на неблагополучную территорию","осмотр прибывших из неблагополучных регионов","дезинфекцию помещений"],c:1,e:"Запрет въезда."},
+{t:"Профилактика",q:"медико-санитарный карантин предусматривает",a:["запрет въезда на неблагополучную территорию","изоляцию больного","закрытие государственных границ","введение особых правил государственных границ пересечения"],c:1,e:"Изоляция больного."},
+{t:"Профилактика",q:"мерой первичной профилактики заболеваний щитовидной железы является",a:["ограничение употребления соли","употребление продуктов, богатых железом","ограничение в пищевом рационе белков","употребление продуктов, богатых йодом"],c:3,e:"Продукты, богатые йодом."},
+{t:"Онкология",q:"предупреждение возникновения злокачественных опухолей и предшествующих им предопухолевых состояний называется",a:["первичной профилактикой","вторичной профилактикой","третичной профилактикой","медицинской профилактикой"],c:0,e:"Первичная профилактика."},
+{t:"Онкология",q:"предупреждение рецидивов онкологических заболеваний при диспансерном наблюдении является целью",a:["первичной профилактики","организации специализированной медицинской помощи","вторичной профилактики","социальной профилактики"],c:2,e:"Вторичная профилактика."},
+{t:"Вакцинация",q:"при введении вакцин вырабатывается",a:["стойкий иммунитет","пассивный искусственный иммунитет","активный естественный иммунитет","активный искусственный иммунитет"],c:3,e:"Активный искусственный."},
+{t:"Вакцинация",q:"при введении сывороток вырабатывается",a:["активный естественный иммунитет","активный искусственный иммунитет","пассивный приобретенный иммунитет","стойкий иммунитет"],c:2,e:"Пассивный приобретённый."},
+{t:"Инфекции",q:"дезинфекция, проводимая в очаге в присутствии источника инфекции, называется",a:["текущая","заключительная","физическая","профилактическая"],c:0,e:"Текущая."},
+{t:"Профилактика",q:"гражданин проходит диспансеризацию в учреждении",a:["медицинском специализированном","первичной медико-санитарной помощи","социального обслуживания","диспансерного обслуживания"],c:1,e:"ПМСП."},
+{t:"Пульмонология",q:"основной метод профилактики хронических обструктивных болезней легких (хобл) — отказ от",a:["вакцинации","легкоусвояемой и высококалорийной пищи","применения медикаментозной терапии","курения и профилактика инфекционных болезней легких"],c:3,e:"Отказ от курения."},
+{t:"Инфекции",q:"в очаге ветряной оспы необходимо проводить",a:["ежедневный осмотр видимых слизистых оболочек и кожных покровов, термометрию у контактных","замачивание посуды в дезинфицирующем растворе","бактериологическое обследование контактных","введение контактным иммуноглобулина"],c:0,e:"Ежедневный осмотр и термометрия."},
+{t:"Инфекции",q:"в очаге скарлатины необходимо провести",a:["активную иммунизацию контактных","разобщение контактных и наблюдение за ними","введение контактным иммуноглобулина","бактериологическое обследование контактных"],c:1,e:"Разобщение и наблюдение."},
+{t:"Асептика",q:"асептика — это",a:["уничтожение всего живого","комплекс мероприятий, направленных на уничтожение микробов в ране","уничтожение болезнетворных микробов","комплекс мероприятий, предупреждающих попадание микробов в рану"],c:3,e:"Предупреждение попадания микробов."},
+{t:"Асептика",q:"антисептика — это",a:["комплекс мероприятий, направленных на уничтожение микробов в ране, организме","комплекс мероприятий, предупреждающих попадание микробов в рану","уничтожение болезнетворных микробов","мероприятия по обеззараживанию помещений"],c:0,e:"Уничтожение микробов в ране."},
+{t:"Стерилизация",q:"режим стерилизации инструментов в воздушном стерилизаторе составляет",a:["200° с - 40 мин","180° с - 1 час","180° с - 3 часа","120°с - 40 мин"],c:1,e:"180°C, 60 мин."},
+{t:"Асептика",q:"к эндогенному пути проникновения инфекции в рану относится",a:["воздушно-пылевой","воздушно-капельный","лимфогенный","контактный"],c:2,e:"Лимфогенный."},
+{t:"Инфекции",q:"к инфекциям, связанным с оказанием медицинской помощи (исмп), относят",a:["любое клинически распознаваемое инфекционное заболевание или осложнение, у пациентов или медицинских работников, связанное с оказанием любых видов медицинской помощи","любое инфекционное заболевание, возникшее в стационаре","любое клинически распознаваемое инфекционное заболевание, с которым пациент поступил в стационар","инфекцию, передающуюся половым путем"],c:0,e:"Любое, связанное с медпомощью."},
+{t:"Инфекции",q:"способ передачи вич-инфекции",a:["воздушно-капельный","алиментарный","половой","трансмиссивный"],c:2,e:"Половой."},
+{t:"Инфекции",q:"к универсальным мерам профилактики инфекций, связанных с оказанием медицинской помощи, относится правило",a:["мытья рук перед выполнением инвазивных манипуляций","считать каждого пациента потенциально инфицированным","мытья рук перед уходом за тяжелобольными пациентами","использование антисептика для рук после инъекции"],c:1,e:"Каждый пациент потенциально инфицирован."},
+{t:"Дезинфекция",q:"к химическому методу дезинфекции относится",a:["полное погружение в дезинфицирующий раствор","пароформалиновый метод","паровоздушный метод","газовый метод"],c:0,e:"Погружение в раствор."},
+{t:"Дезинфекция",q:"после перевода пациента в инфекционный стационар проводится",a:["текущая дезинфекция","очаговая заключительная дезинфекция","профилактическая дезинфекция","очаговая текущая дезинфекция"],c:1,e:"Заключительная."},
+{t:"Дезинфекция",q:"генеральная уборка процедурного кабинета проводится",a:["один раз в неделю","два раза в неделю","один раз в две недели","один раз в месяц"],c:0,e:"1 раз в неделю."},
+{t:"Стерилизация",q:"предстерилизационная очистка использованных медицинских изделий многократного применения проводится с целью",a:["удаления белковых загрязнений","дезинфекции","удаления дезинфектантов, белковых, жировых, лекарственных и др. загрязнений","удаления лекарственных средств"],c:2,e:"Удаление всех загрязнений."},
+{t:"Инфекции",q:"путь передачи клещевого энцефалита",a:["трансмиссивный","фекально-оральный","воздушно-капельный","половой"],c:0,e:"Трансмиссивный."},
+{t:"Инфекции",q:"путь передачи сальмонеллеза",a:["половой","воздушно-капельный","трансмиссивный","фекально-оральный"],c:3,e:"Фекально-оральный."},
+{t:"Аллергология",q:"эпидермальные аллергены",a:["шерсть животных","пищевые красители","лекарственные препараты","моющие средства"],c:0,e:"Шерсть животных."},
+{t:"Аллергология",q:"вдыхание пыльцы растений приводит к развитию аллергической реакции немедленного типа в виде",a:["контактного дерматита","сенной лихорадки (поллиноз)","гемолитической анемии","гранулематозного воспаления"],c:1,e:"Поллиноз."},
+{t:"Анатомия",q:"предстательная железа у мужчин начинает функционировать с",a:["18 лет","момента рождения","7 лет","периода полового созревания"],c:3,e:"Период полового созревания."},
+{t:"Анатомия",q:"к плевральной полости относится пространство между",a:["плеврой и перикардом","легким и перикардом","париетальным и висцеральным листками плевры","листками плевры"],c:2,e:"Между листками плевры."},
+{t:"Анатомия",q:"в сердце между левым предсердием и левым желудочком расположен",a:["полулунный клапан","трехстворчатый клапан","двустворчатый клапан","четырехстворчатый клапан"],c:2,e:"Двустворчатый (митральный)."},
+{t:"Профилактика",q:"диспансеризацию взрослого населения, измерение внутриглазного давления планируют для граждан",a:["39 лет и старше","30 лет и старше","36 лет и старше","40 лет и старше"],c:0,e:"39 лет и старше."},
+{t:"Профилактика",q:"обязанности по организации проведения предварительных и периодических осмотров работников возлагаются на",a:["медицинские организации","работодателя","инженера по охране труда","инженера по технике безопасности"],c:1,e:"Работодателя."},
+{t:"Акушерство",q:"репродуктивный период женщины включает период",a:["полового покоя","полового созревания","угасания детородной функции","наиболее благоприятный для зачатия, вынашивания и рождения ребенка"],c:3,e:"Благоприятный для зачатия."},
+{t:"Акушерство",q:"женщине после родов с целью профилактики воспалительных заболеваний половых органов не рекомендуется жить половой жизнью в течение",a:["1,5-2-х месяцев","10-ти дней","2-х недель","3-х недель"],c:0,e:"1,5-2 месяца."},
+{t:"Акушерство",q:"фактором риска развития вульвовагинита у девочек является",a:["аномалия развития","несоблюдение правил личной гигиены","переохлаждение","умеренная физическая активность"],c:1,e:"Несоблюдение гигиены."},
+{t:"Акушерство",q:"к проявлению климактерических признаков у женщины относится",a:["снижение аппетита","увеличение веса","боль в животе","нарушение менструального цикла"],c:3,e:"Нарушение цикла."},
+{t:"Инъекции",q:"нарушение асептики при выполнении инъекции может привести к",a:["абсцессу","некрозу окружающей ткани","воздушной эмболии","аллергической реакции"],c:0,e:"Абсцесс."},
+{t:"Дезинфекция",q:"мероприятия по обеззараживанию в местах предполагаемого источника инфекции включают",a:["профилактическую дезинфекцию","заключительную дезинфекцию","предстерилизационную очистку","очаговую дезинфекцию"],c:0,e:"Профилактическая."},
+{t:"Инфекции",q:"инфекции, связанные с оказанием медицинской помощи, развиваются при наличии",a:["источника инфекции и восприимчивого человека","источника инфекции, механизмов передачи","источника инфекции","источника инфекции, факторов передачи, восприимчивого человека"],c:3,e:"Источник, факторы, восприимчивый."},
+{t:"Инфекции",q:"потенциальными возбудителями инфекций, связанных с оказанием медицинской помощи, являются",a:["бактерии, которые свободно живут в окружающей среде","условно-патогенные микроорганизмы","вирусы","платяные вши"],c:1,e:"Условно-патогенные."},
+{t:"Геронтология",q:"у пожилых людей снижается",a:["абстрактность мышления","болевая чувствительность","слух, зрение","целостность восприятия"],c:2,e:"Слух, зрение."},
+{t:"Педиатрия",q:"докорм при смешанном вскармливании ребенка первого года жизни дается",a:["вместо кормления грудью","независимо от кормления грудью","только после кормления грудью","только до кормления грудью"],c:3,e:"До кормления грудью."},
+{t:"Акушерство",q:"действие эстрогенов на организм женщины проявляется в",a:["развитии молочных желез","развитии мускулатуры","росте волос на лобке и в подмышечных впадинах","повышении уровня холестерина в крови"],c:0,e:"Развитие молочных желёз."},
+{t:"Акушерство",q:"действие андрогенов на организм мужчины проявляется в",a:["снижении порога болевой чувствительности","формировании вторичных половых признаков","увеличении грудных желез в периоде полового созревания","формировании вкусовых ощущений"],c:1,e:"Вторичные половые признаки."},
+{t:"Пульмонология",q:"неотложные мероприятия при приступе бронхиальной астмы предполагают",a:["применение горчичных обертываний","создание вынужденного положения в постели","проведение щелочно-масляных ингаляций","применение ингаляторов с бронхолитиками"],c:3,e:"Ингаляторы с бронхолитиками."},
+{t:"Неврология",q:"к клиническим симптомам уремической комы относится",a:["запоры","запах мочевины изо рта","румянец на щеках","запах ацетона изо рта"],c:1,e:"Запах мочевины."},
+{t:"ССС",q:"к основным симптомам неосложненного гипертонического криза относятся",a:["головная боль, головокружение, пелена перед глазами","кровохарканье, сердцебиение, одышка","изжога, рвота, шум в ушах","отрыжка, слабость, метеоризм"],c:0,e:"Головная боль, головокружение."},
+{t:"ССС",q:"клиническими симптомами кардиогенного шока являются",a:["снижение артериального давления, частый нитевидный пульс, резкая слабость","приступ удушья, сердцебиение, слабость","головокружение, тахикардия, головная боль","лихорадка, слабость, боль в грудной клетке"],c:0,e:"Снижение АД, нитевидный пульс."},
+{t:"Реанимация",q:"реанимация пациенту показана",a:["в каждом случае смерти пациента","при внезапно развившихся терминальных состояниях","только при внезапной смерти молодых пациентов и детей","только при внезапной смерти у пожилых больных"],c:1,e:"При внезапных терминальных состояниях."},
+{t:"Травматология",q:"при электротравме оказание помощи должно начинаться с",a:["прекращения воздействия электрического тока","непрямого массажа сердца","искусственной вентиляции легких","прекардиального удара"],c:0,e:"Прекращение действия тока."},
+{t:"Травматология",q:"на обожженную поверхность накладывается",a:["повязка с синтомициновой эмульсией","повязка с фурациллином","сухая стерильная повязка","повязка с раствором бикарбоната натрия"],c:2,e:"Сухая стерильная."},
+{t:"Неврология",q:"оптимальным положением для пациента в коматозном состоянии является положение на",a:["боку","спине с опущенным головным концом","спине с опущенным ножным концом","животе"],c:0,e:"На боку."},
+{t:"Реанимация",q:"шоком называется",a:["острая сердечная недостаточность","острая сердечно-сосудистая недостаточность","острое повышение тонуса периферических сосудов","острая недостаточность по малому кругу кровообращения"],c:1,e:"Острая сердечно-сосудистая недостаточность."},
+{t:"Токсикология",q:"территория, на которой произошел выброс ядовитого вещества в окружающую среду и продолжается его испарение в атмосферу, называется",a:["очагом химического заражения","зоной химического заражения","территорией биологического заражения","точкой радиационного заражения"],c:0,e:"Очаг химического заражения."},
+{t:"Травматология",q:"при переломе ребер оптимальным положением для больного является положение",a:["сидя","лежа на здоровом боку","лежа на больном боку","лежа на спине"],c:0,e:"Сидя."},
+{t:"Травматология",q:"первая помощь при травматических вывихах конечностей предполагает",a:["вправление вывиха","иммобилизацию, обезболивание, госпитализацию","госпитализацию в травмпункт","обезболивание и госпитализацию"],c:1,e:"Иммобилизация, обезболивание, госпитализация."},
+{t:"Токсикология",q:"при передозировке опиатов в качестве антагониста применяют",a:["налоксон","кордиамин","мексидол","гидрокортизон"],c:0,e:"Налоксон."},
+{t:"Эндокринология",q:"при оказании первой помощи пациенту с гипогликемическим состоянием необходимо",a:["напоить отваром шиповника","ввести дибазол","ввести инсулин","напоить сладким чаем"],c:3,e:"Сладкий чай."},
+{t:"Эндокринология",q:"к основным симптомам гипогликемического состояния относятся",a:["одышка, сухой кашель","боли в области сердца, одышка","чувство голода, потливость","отеки, головная боль"],c:2,e:"Голод, потливость."},
+{t:"Пульмонология",q:"экспираторная одышка, вынужденное положение, сухие, свистящие хрипы характерны для",a:["приступа бронхиальной астмы","сердечной астмы","тромбоэмболии легочной артерии","пневмоторакса"],c:0,e:"Приступ БА."},
+{t:"ССС",q:"к основному симптому стенокардии относится",a:["тошнота","слабость","одышка","сжимающая, давящая боль"],c:3,e:"Сжимающая боль."},
+{t:"ССС",q:"загрудинная боль, иррадиирующая под левую лопатку, продолжительностью 5-10 минут, наблюдается при",a:["ревмокардите","инфаркте миокарда","остеохондрозе","стенокардии"],c:1,e:"Инфаркт миокарда."},
+{t:"ССС",q:"клиническими симптомами кардиогенного шока являются",a:["резкое снижение артериального давления, частый нитевидный пульс","резкое повышение артериального давления, напряженный пульс","лихорадка, рвота","приступ удушья, ортопноэ"],c:0,e:"Резкое снижение АД."},
+{t:"Пульмонология",q:"при легочном кровотечении медицинской сестре необходимо",a:["провести оксигенотерапию","обеспечить больному полный покой","поставить банки, горчичники","вызвать врача"],c:3,e:"Вызвать врача."},
+{t:"Уход",q:"при уходе за пациентом с выраженной интоксикацией медицинской сестре необходимо",a:["вводить жаропонижающие препараты","вводить препараты крови внутривенно","чаще поить пациента","вводить антибиотики"],c:2,e:"Чаще поить."},
+{t:"ССС",q:"к осложнению инфаркта миокарда относится",a:["повышение артериального давления","одышка","артрит","кардиогенный шок"],c:3,e:"Кардиогенный шок."},
+{t:"Паллиатив",q:"основная задача паллиативной помощи",a:["защитить пациента от психофизических страданий и болей","оградить пациента от родственников","ускорить процесс умирания","оградить пациента от проблем"],c:0,e:"Защита от страданий и болей."},
+{t:"Право",q:"принуждение к изъятию органов и тканей человека для трансплантации",a:["допускается в интересах реципиента","допускается по решению суда","не допускается ни при каких обстоятельствах","допускается по решению врачебной комиссии"],c:2,e:"Не допускается."},
+{t:"Право",q:"в отношении изъятия донорского материала от трупа в российской федерации действует модель",a:["презумпции согласия","презумпции несогласия","презумпции отказа","комбинированная"],c:0,e:"Презумпция согласия."},
+{t:"Право",q:"применение принудительных мер медицинского характера в отношении лиц, страдающих психическими расстройствами, допускается",a:["по решению лечащего врача","по решению суда","по решению законного представителя","по желанию пациента"],c:1,e:"По решению суда."},
+{t:"ССС",q:"к фактору риска развития атеросклероза относится высокий уровень",a:["липопротеидов низкой плотности","липопротеидов высокой плотности","креатинина","билирубина"],c:0,e:"ЛПНП."},
+{t:"Хирургия",q:"алая кровь выделяется пульсирующей струёй при кровотечении",a:["артериальном","паренхиматозном","капиллярном","венозном"],c:0,e:"Артериальное."},
+{t:"Стерилизация",q:"самым надежным методом контроля качества стерилизации является",a:["физический","химический","биологический","механический"],c:2,e:"Биологический."},
+{t:"Стерилизация",q:"режим стерилизации перевязочного материала при автоклавировании составляет",a:["2 атм. - 132 °с - 20 минут","1,1 атм. - 120 °с - 45 минут","160 °с - 120 минут","180 °с - 60 минут"],c:0,e:"132°C, 2 атм, 20 мин."},
+{t:"Стерилизация",q:"срок сохранения стерильности изделий зависит от",a:["метода стерилизации","упаковки","вида изделия медицинского назначения","характера манипуляции"],c:1,e:"Упаковки."},
+{t:"Уход",q:"временное хранение грязного белья в отделениях допускается не более",a:["1 недели","12 часов","3 суток","24 часов"],c:1,e:"12 часов."},
+{t:"Уход",q:"смена белья пациентам в отделениях терапевтического профиля должна проводиться",a:["не реже 1 раза в 3 дня","не реже 1 раза в 2 дня","не реже 1 раза в 7 дней","ежедневно"],c:2,e:"1 раз в 7 дней."},
+{t:"Дезинфекция",q:"при работе с дезинфицирующими средствами необходимо",a:["применять средства индивидуальной защиты","соблюдать личную гигиену","делать 15 минутные перерывы","выходить на свежий воздух"],c:0,e:"СИЗ."},
+{t:"Дезинфекция",q:"чехлы матрасов из полимерной пленки и клеенки после выписки (смерти) пациента дезинфицируют способом",a:["протирания тканевой салфеткой, смоченной раствором дезинфицирующего средства","погружения в раствор дезинфицирующего средства с последующим промыванием водой","двукратного протирания с интервалом 15 минут","камерной дезинфекции"],c:0,e:"Протирание салфеткой."},
+{t:"Дезинфекция",q:"режим дезинфекции определяется",a:["временем экспозиции в дезинфицирующем средстве","концентрацией дезинфицирующего средства и временем экспозиции","временем экспозиции и температурой дезинфицирующего средства","видом изделия медицинского назначения"],c:1,e:"Концентрация и экспозиция."},
+{t:"Инфекции",q:"факторами передачи вирусного гепатита «в» являются",a:["руки","препараты крови","пылевые частицы","предметы обихода"],c:1,e:"Препараты крови."},
+{t:"Инфекции",q:"медицинской сестре при попадании биологической жидкости в глаза необходимо промыть глаза",a:["0,02% раствором риванола","0,05% раствором калия перманганата","проточной водой","2% раствором соды"],c:2,e:"Проточной водой."},
+{t:"Гигиена",q:"к гигиеническому уровню мытья рук относится",a:["нанесение антисептика на руки без предварительного мытья рук","мытье рук до достижения стерильности кистей рук на определенное время","мытье рук под проточной водой с мылом с последующим надеванием перчаток","мытье рук под проточной водой с мылом с последующим нанесением антисептика"],c:3,e:"Мытьё с мылом + антисептик."},
+{t:"Дезинфекция",q:"облучение ультрафиолетовыми излучателями для обеззараживания воздуха и поверхностей в помещениях относится к ___________ методу дезинфекции",a:["физическому","механическому","химическому","комбинированному"],c:0,e:"Физический."},
+{t:"Стерилизация",q:"контрольной пробой на наличие крови на инструментах является",a:["с дуданом-3","амидопириновая","азопирамовая","с суданом-4"],c:2,e:"Азопирамовая."},
+{t:"Инфекции",q:"обработка кожи при попадании на нее биологической жидкости проводится",a:["70° спиртом","3% раствором перекиси водорода","6% раствором перекиси водорода","96° спиртом"],c:0,e:"70° спирт."},
+{t:"Сестринский процесс",q:"к субъективному методу сестринского обследования относится",a:["знакомство с данными медицинской карты стационарного больного","измерение артериального давления","определение скрытых отеков","расспрос пациента"],c:3,e:"Расспрос."},
+{t:"Уход",q:"появление у лихорадящего пациента резкой слабости, обильного холодного пота, бледности кожных покровов, нитевидного пульса и снижения артериального давления наиболее вероятно при",a:["критическом снижении температуры","быстром и значительном повышении температуры","литическом снижении высокой температуры","субфебрилитете"],c:0,e:"Критическое снижение."},
+{t:"Диагностика",q:"к рентгенологическим методам исследования органов дыхания относятся",a:["холецистография, ирригоскопия, гастроскопия","бронхография, томография, флюорография","спирография, пневмотахометрия, пикфлоуметрия","узи, бронхоскопия"],c:1,e:"Бронхография, томография, флюорография."},
+{t:"Стерилизация",q:"к методу стерилизации эндоскопической аппаратуры относится",a:["воздушный","физический","паровой","химический"],c:3,e:"Химический."},
+{t:"Дезинфекция",q:"генеральная уборка операционного блока проводится",a:["2 раза в месяц","1 раз в неделю","2 раза в неделю","1 раз в месяц"],c:1,e:"1 раз в неделю."},
+{t:"Дезинфекция",q:"генеральная уборка палат в терапевтическом отделении проводится",a:["1 раз в неделю","1 раз в день","1 раз в месяц","2 раза в месяц"],c:2,e:"1 раз в месяц."},
+{t:"Право",q:"правовое регулирование проявляется в государственном воздействии на тот или иной процесс с использованием",a:["социальных норм","норм морали","религиозных норм","норм права"],c:3,e:"Норм права."},
+{t:"Право",q:"ответственность за вред, причиненный здоровью пациента при оказании медицинской помощи несет",a:["медицинская организация","лечащий врач","заведующий отделением","министерство здравоохранения субъекта рф"],c:0,e:"Медорганизация."},
+{t:"Право",q:"внесение должностным лицом заведомо ложных сведений в официальный документ образует",a:["соучастие","халатность","превышение должностных полномочий","служебный подлог"],c:3,e:"Служебный подлог."},
+{t:"Право",q:"оставление в опасности предполагает",a:["оставление без помощи лица, находящегося в опасном для жизни или здоровья состоянии и лишенного возможности принять меры к самосохранению","оказание доврачебной помощи без специальной подготовки","оказание помощи находившимися вблизи медицинскими работниками в условиях, исключающих возможность обращения в медицинскую организацию","неоказание медицинской помощи лицом, обязанным ее оказывать"],c:0,e:"Оставление без помощи."},
+{t:"Этика",q:"основным отличительным признаком профессиональной этики медицинской сестры является",a:["уголовная ответственность за несоблюдение профессиональных этических норм","право на отклоняющееся поведение","осознанный выбор моральных принципов и правил поведения","безусловная необходимость подчинять личные интересы корпоративным"],c:2,e:"Осознанный выбор."},
+{t:"Право",q:"разглашение врачебной тайны возможно в случае",a:["по просьбе ближних родственников","некоторых генетических дефектов у одного из супругов","по просьбе руководителя","опасности распространения некоторых инфекционных заболеваний"],c:3,e:"Опасность распространения инфекций."},
+{t:"Этика",q:"к ятрогенным относятся заболевания, обусловленные",a:["неосторожными действиями или высказываниями медицинских работников","вредными факторами производства","вредными факторами внешней среды","наследственными факторами"],c:0,e:"Действия медработников."},
+{t:"Право",q:"одним из основных принципов охраны здоровья, согласно фз рф от 21.11.2011 n 323-фз «об основах охраны здоровья граждан в российской федерации», является",a:["приоритет интересов пациента при оказании медицинской помощи","медицинское страхование граждан","государственное управление здравоохранением","муниципальное управление здравоохранением"],c:0,e:"Приоритет интересов пациента."},
+{t:"Право",q:"искусственное прерывание беременности по желанию женщины проводится",a:["на сроке до 6 недель","на сроке до 12 недель","до 22 недель","независимо от срока беременности"],c:1,e:"До 12 недель."},
+{t:"Право",q:"в соответствии с законодательством российской федерации эвтаназия",a:["запрещена во всех медицинских организациях","разрешена в медицинских организациях государственной системы здравоохранения","разрешена в медицинских организациях частной системы здравоохранения","разрешена только при наличии специальной лицензии"],c:0,e:"Запрещена."},
+{t:"Право",q:"в российской федерации трансплантация может проводиться без согласия донора, если донор",a:["гражданин иностранного государства","особо опасный преступник, осужденный на пожизненное заключение","умерший человек, причем ни он, ни его родственники не протестовали против использования его органов","психически неполноценный человек"],c:2,e:"Презумпция согласия."},
+{t:"Право",q:"медицинское освидетельствование на наличие или отсутствие вич-инфекции в обязательном порядке должны проходить",a:["все сотрудники организаций, осуществляющих образовательную деятельность","доноры крови, биологических жидкостей, органов и тканей","весь медицинский персонал","лица любой профессии перед трудоустройством"],c:1,e:"Доноры."},
+{t:"Фармакология",q:"при применении сердечных гликозидов следует следить за",a:["частотой пульса","температурой тела","цветом мочи","качеством сна"],c:0,e:"Частота пульса."},
+{t:"Уход",q:"для профилактики пролежней необходимо менять положение пациента каждые (в часах)",a:["6","2","12","24"],c:1,e:"Каждые 2 часа."},
+{t:"Уход",q:"при поступлении тяжелобольного в приемное отделение стационара медицинская сестра должна",a:["срочно вызвать дежурного врача","транспортировать пациента в реанимационное отделение","оформить необходимую медицинскую документацию","начать оказание медицинской помощи"],c:0,e:"Срочно вызвать врача."},
+{t:"История",q:"основоположницей системы ухода за пациентами является",a:["дарья севастопольская","доротея орем","екатерина бакунина","флоренс найтингейл"],c:3,e:"Флоренс Найтингейл."}
 ];
-let state={questions:[],current:0,answers:[],sessionErrors:[],startTime:0,timerId:null};
-function loadStorage(){try{const s=localStorage.getItem('quizNeotlozh');if(s)return JSON.parse(s)}catch(e){}return{lastResult:null,errorIds:[],customCorrect:{},shuffle:false,session:null}}
-function saveStorage(d){try{localStorage.setItem('quizNeotlozh',JSON.stringify(d))}catch(e){}}
+function loadStorage(){
+  try{const s=localStorage.getItem('quiz348_v3');if(s)return JSON.parse(s);}catch(e){}
+  return{history:[],errorIds:[],customCorrect:{},shuffle:false,sessions:[]};
+}
 let storage=loadStorage();
-function applyCustomCorrect(){if(!storage.customCorrect)return;for(const id in storage.customCorrect){if(RAW[id])RAW[id].c=storage.customCorrect[id]}}
-applyCustomCorrect();
-function showModal(text,okText){document.getElementById('modalText').textContent=text;document.getElementById('modalOk').textContent=okText||'ОК';document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-function showScreen(name){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(name).classList.add('active');window.scrollTo(0,0);if(name==='home')renderHome();if(name==='editor')renderEditor()}
+if(!Array.isArray(storage.sessions))storage.sessions=[];
+if(storage.session&&storage.session.questions&&storage.session.questions.length){
+  storage.sessions.unshift({id:'s_'+Date.now(),date:Date.now(),theme:storage.session.theme||'Смешанный тест',total:storage.session.questions.length,questions:storage.session.questions,current:storage.session.current||0,answers:storage.session.answers||[],sessionErrors:storage.session.sessionErrors||[],startTime:storage.session.startTime||Date.now()});
+  delete storage.session;
+}
+function save(){try{localStorage.setItem('quiz348_v3',JSON.stringify(storage))}catch(e){}}
+save();
+for(const id in storage.customCorrect){if(RAW[id])RAW[id].c=storage.customCorrect[id];}
+
+const $=id=>document.getElementById(id);
+function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
+let state={questions:[],current:0,answers:[],sessionErrors:[],startTime:0,timerId:null,hintUsed:[],sessionId:null,theme:''};
+
+function closeModal(){$('modal').classList.remove('show');}
+function showModal(text,okText,cb){$('modalText').textContent=text;$('modalOk').textContent=okText||'ОК';$('modalOk').onclick=()=>{closeModal();if(cb)cb();};$('modal').classList.add('show');}
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(name).classList.add('active');
+  window.scrollTo(0,0);
+  if(name==='home')renderHome();
+  if(name==='editor')renderEditor();
+  if(name==='history')renderHistory();
+  if(name==='algos'){renderAlgoSelect();renderAlgo();}
+}
+
 function renderHome(){
-const dash=document.getElementById('dashboard');
-const lr=storage.lastResult;
-if(lr){const pct=Math.round(lr.ok/lr.total*100);const color=pct>=90?'var(--green)':pct>=70?'#e0a458':'var(--red)';dash.innerHTML=`<div style="font-size:13px;color:var(--muted)">Последний результат</div><div style="font-size:32px;font-weight:700;color:${color}">${pct}%</div><div style="font-size:13px;color:var(--muted)">✅ ${lr.ok} · ❌ ${lr.err} · ${new Date(lr.date).toLocaleDateString('ru')}</div>`}else{dash.innerHTML=`<div style="color:var(--muted)">Ещё не проходил. Начни! 🚀</div>`}
-const sel=document.getElementById('themeSelect');
-const themes=[...new Set(RAW.map(q=>q.t))];
-sel.innerHTML=`<option value="all">Все вопросы (${RAW.length})</option>`+themes.map(t=>{const c=RAW.filter(q=>q.t===t).length;return`<option value="${t}">${t} (${c})</option>`}).join('');
-const errs=(storage.errorIds||[]).filter(id=>RAW[id]);
-const rb=document.getElementById('repeatBtn');
-if(errs.length>0){rb.style.display='block';document.getElementById('errCount').textContent=errs.length}else{rb.style.display='none'}
-document.getElementById('shuffleBtn').textContent='🔀 Перемешать: '+(storage.shuffle?'вкл':'выкл');
-const rs=document.getElementById('resumeBtn');
-if(storage.session&&storage.session.questions&&storage.session.questions.length){rs.style.display='block';document.getElementById('resumeCount').textContent=`${storage.session.current+1} из ${storage.session.questions.length}`}else{rs.style.display='none'}
+  $('totalCount').textContent=RAW.length;
+  const themes=[...new Set(RAW.map(q=>q.t))];
+  $('themeSelect').innerHTML=`<option value="all">Все вопросы (${RAW.length})</option>`+themes.map(t=>`<option value="${t}">${t} (${RAW.filter(q=>q.t===t).length})</option>`).join('');
+  const errs=(storage.errorIds||[]).filter(id=>RAW[id]);
+  $('repeatBtn').style.display=errs.length?'block':'none';
+  $('errCount').textContent=errs.length;
+  $('shuffleBtn').textContent='🔀 Перемешать: '+(storage.shuffle?'вкл':'выкл');
+  const wrap=$('sessionsWrap'),list=$('sessionsList');
+  if(!wrap||!list)return;
+  if(storage.sessions.length){
+    wrap.style.display='block';
+    list.innerHTML=storage.sessions.map(s=>{
+      const done=(s.answers||[]).length,total=s.total||(s.questions||[]).length,cur=Math.min((s.current||0)+1,total),d=new Date(s.date).toLocaleString('ru');
+      return `<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-weight:800">${esc(s.theme||'Тест')}</div><div style="font-size:12px;color:var(--muted)">${d}</div></div><div style="font-size:13px;color:var(--muted);margin-bottom:10px">Вопрос ${cur} из ${total} · отвечено ${done}</div><button onclick="resumeSessionById('${s.id}')">⏵ Продолжить</button><button class="sec" onclick="removeSession('${s.id}')">🗑 Удалить</button></div>`;
+    }).join('');
+  }else{wrap.style.display='none';list.innerHTML='';}
 }
-function toggleShuffle(){storage.shuffle=!storage.shuffle;saveStorage(storage);renderHome()}
-function startTest(){
-const theme=document.getElementById('themeSelect').value;
-let pool=theme==='all'?[...RAW]:RAW.filter(q=>q.t===theme);
-pool=pool.map(q=>({...q,_id:RAW.indexOf(q)}));
-if(storage.shuffle)pool=shuffleArr(pool);
-startWithQuestions(pool)
-}
-function repeatErrors(){
-const ids=(storage.errorIds||[]).filter(id=>RAW[id]);
-if(!ids.length){showModal('Ошибок нет! 🎉');return}
-let pool=ids.map(id=>({...RAW[id],_id:id}));
-if(storage.shuffle)pool=shuffleArr(pool);
-startWithQuestions(pool)
-}
-function shuffleArr(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
-function startWithQuestions(pool){
-if(!pool.length){showModal('Нет вопросов');return}
-state.questions=pool;state.current=0;state.answers=[];state.sessionErrors=[];state.startTime=Date.now();
-saveSession();
-showScreen('quiz');startTimer();renderQuestion()
-}
+
+function toggleShuffle(){storage.shuffle=!storage.shuffle;save();renderHome();}
+function resetAll(){showModal('Сбросить всю историю, ошибки, незавершённые тесты и правки ответов?','Сбросить',()=>{storage={history:[],errorIds:[],customCorrect:{},shuffle:false,sessions:[]};save();renderHome();});}
+
 function saveSession(){
-storage.session={questions:state.questions.map(q=>q._id),current:state.current,answers:state.answers,sessionErrors:state.sessionErrors,startTime:state.startTime};
-saveStorage(storage)
+  if(!state.questions||!state.questions.length)return;
+  let rec=storage.sessions.find(s=>s.id===state.sessionId);
+  if(!rec){rec={id:'s_'+Date.now(),date:Date.now(),theme:state.theme||'Смешанный тест',total:state.questions.length};storage.sessions.unshift(rec);state.sessionId=rec.id;}
+  rec.questions=state.questions.map(q=>q._id);rec.current=state.current;rec.answers=state.answers;rec.sessionErrors=state.sessionErrors;rec.startTime=state.startTime;rec.date=Date.now();rec.total=state.questions.length;rec.theme=state.theme||'Смешанный тест';save();
 }
-function clearSession(){if(storage.session){delete storage.session;saveStorage(storage)}}
-function resumeSession(){
-if(!storage.session)return;
-const s=storage.session;
-const pool=s.questions.map(id=>RAW[id]).filter(Boolean).map(q=>({...q,_id:RAW.indexOf(q)}));
-if(!pool.length){showModal('Сессия не найдена');clearSession();return}
-state.questions=pool;
-state.current=Math.min(s.current,pool.length-1);
-state.answers=s.answers||[];
-state.sessionErrors=s.sessionErrors||[];
-state.startTime=s.startTime||Date.now();
-showScreen('quiz');startTimer();renderQuestion()
+function removeSession(id){storage.sessions=storage.sessions.filter(s=>s.id!==id);save();renderHome();}
+function resumeSessionById(id){
+  const s=storage.sessions.find(x=>x.id===id);if(!s){showModal('Сессия не найдена');return;}
+  const pool=s.questions.map(qid=>RAW[qid]).filter(Boolean).map(q=>({...q,_id:RAW.indexOf(q)}));
+  if(!pool.length){showModal('Вопросы не найдены');removeSession(id);return;}
+  state={questions:pool,current:Math.min(s.current||0,pool.length-1),answers:s.answers||[],sessionErrors:s.sessionErrors||[],startTime:s.startTime||Date.now(),timerId:null,hintUsed:[],sessionId:s.id,theme:s.theme};
+  showScreen('quiz');startTimer();renderQuestion();
 }
-function startTimer(){if(state.timerId)clearInterval(state.timerId);state.timerId=setInterval(()=>{const sec=Math.floor((Date.now()-state.startTime)/1000);const m=Math.floor(sec/60).toString().padStart(2,'0');const s=(sec%60).toString().padStart(2,'0');const el=document.getElementById('timer');if(el)el.textContent=m+':'+s},1000)}
-function stopTimer(){if(state.timerId){clearInterval(state.timerId);state.timerId=null}}
+
+function shuffleArr(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function startTest(){const theme=$('themeSelect').value;let pool=theme==='all'?[...RAW]:RAW.filter(q=>q.t===theme);pool=pool.map(q=>({...q,_id:RAW.indexOf(q)}));if(storage.shuffle)pool=shuffleArr(pool);startWithQuestions(pool,theme==='all'?'Все вопросы':theme);}
+function repeatErrors(){const ids=(storage.errorIds||[]).filter(id=>RAW[id]);if(!ids.length){showModal('Ошибок нет! 🎉');return;}let pool=ids.map(id=>({...RAW[id],_id:id}));if(storage.shuffle)pool=shuffleArr(pool);startWithQuestions(pool,'Повтор ошибок');}
+function startWithQuestions(pool,themeName){if(!pool.length){showModal('Нет вопросов');return;}state={questions:pool,current:0,answers:[],sessionErrors:[],startTime:Date.now(),timerId:null,hintUsed:[],sessionId:'s_'+Date.now(),theme:themeName||'Смешанный тест'};saveSession();showScreen('quiz');startTimer();renderQuestion();}
+
+function startTimer(){if(state.timerId)clearInterval(state.timerId);state.timerId=setInterval(()=>{const sec=Math.floor((Date.now()-state.startTime)/1000);$('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');},1000);}
+
 function renderQuestion(){
-const q=state.questions[state.current];const total=state.questions.length;const idx=state.current;
-document.getElementById('progText').textContent=`Вопрос ${idx+1} из ${total}`;
-document.getElementById('progFill').style.width=(idx/total*100)+'%';
-document.getElementById('qTheme').textContent='📁 '+q.t;
-document.getElementById('qText').textContent=q.q;
-const wrap=document.getElementById('answersWrap');wrap.innerHTML='';
-q.a.forEach((ans,i)=>{const label=document.createElement('label');label.className='answer';const radio=document.createElement('input');radio.type='radio';radio.name='ans';radio.value=i;radio.addEventListener('change',()=>selectAnswer(i));label.appendChild(radio);const span=document.createElement('span');span.textContent=ans;label.appendChild(span);wrap.appendChild(label)});
-const ok=state.answers.filter(a=>a.correct).length;const err=state.answers.filter(a=>!a.correct).length;
-const pct=state.answers.length?Math.round(ok/state.answers.length*100):0;
-document.getElementById('okCount').textContent=ok;document.getElementById('errCount2').textContent=err;document.getElementById('pctCount').textContent=pct+'%';
-document.getElementById('nextBtn').disabled=true;
-document.getElementById('nextBtn').textContent=idx===total-1?'Завершить ✓':'Дальше →';
-document.getElementById('questionCard').style.background='var(--card)'
+  const q=state.questions[state.current],total=state.questions.length,idx=state.current;
+  $('progText').textContent=`Вопрос ${idx+1} из ${total}`;
+  $('progFill').style.width=(idx/total*100)+'%';
+  $('qTheme').textContent='📁 '+q.t;
+  $('qText').textContent=q.q;
+  const wrap=$('answersWrap');wrap.innerHTML='';
+  q.a.forEach((ans,i)=>{const label=document.createElement('label');label.className='answer';const r=document.createElement('input');r.type='radio';r.name='ans';r.value=i;r.addEventListener('change',()=>selectAnswer(i));label.appendChild(r);const sp=document.createElement('span');sp.textContent=ans;label.appendChild(sp);wrap.appendChild(label);});
+  $('explainWrap').innerHTML='';
+  $('hintBtn').disabled=false;$('hintBtn').style.display='block';
+  $('nextBtn').disabled=true;$('nextBtn').textContent=idx===total-1?'Завершить ✓':'Дальше →';
+  $('questionCard').style.background='#ffffff';
+  const ok=state.answers.filter(a=>a.correct).length,err=state.answers.filter(a=>!a.correct).length;
+  $('okCount').textContent=ok;$('errCount2').textContent=err;
+  $('pctCount').textContent=(state.answers.length?Math.round(ok/state.answers.length*100):0)+'%';
 }
-function selectAnswer(chosen){
-const q=state.questions[state.current];
-const isCorrect=chosen===q.c;
-const labels=document.querySelectorAll('#answersWrap .answer');
-labels.forEach(l=>l.classList.add('disabled'));
-labels[q.c].classList.add('correct');
-if(isCorrect){document.getElementById('questionCard').style.background='var(--green-bg)'}
-else{labels[chosen].classList.add('wrong');document.getElementById('questionCard').style.background='var(--red-bg)';state.sessionErrors.push(q._id)}
-state.answers.push({id:q._id,correct:isCorrect,chosen:chosen});
-const ok=state.answers.filter(a=>a.correct).length;const err=state.answers.filter(a=>!a.correct).length;
-const pct=Math.round(ok/state.answers.length*100);
-document.getElementById('okCount').textContent=ok;document.getElementById('errCount2').textContent=err;document.getElementById('pctCount').textContent=pct+'%';
-document.getElementById('nextBtn').disabled=false;
-document.getElementById('progFill').style.width=((state.current+1)/state.questions.length*100)+'%';
-saveSession()
-}
-function nextQuestion(){state.current++;saveSession();if(state.current>=state.questions.length)finishTest();else renderQuestion()}
-function confirmExit(){showModal('Выйти из теста? Прогресс сохранится, сможешь продолжить.','Выйти');document.getElementById('modalOk').onclick=function(){stopTimer();saveSession();closeModal();showScreen('home');document.getElementById('modalOk').onclick=closeModal}}
+function useHint(){const q=state.questions[state.current];const labels=document.querySelectorAll('#answersWrap .answer');labels.forEach(l=>l.classList.remove('hint'));labels[q.c].classList.add('hint');state.hintUsed.push(q._id);const ex=q.e||`Правильный вариант: «${q.a[q.c]}». Тема: ${q.t}.`;$('explainWrap').innerHTML=`<div class="explain-box">💡 <b>Правильный ответ:</b> ${esc(q.a[q.c])}<br><br>${esc(ex)}</div>`;$('hintBtn').disabled=true;}
+function selectAnswer(chosen){const q=state.questions[state.current],ok=chosen===q.c;const labels=document.querySelectorAll('#answersWrap .answer');labels.forEach(l=>{l.classList.add('disabled');l.classList.remove('hint');});labels[q.c].classList.add('correct');if(!ok)labels[chosen].classList.add('wrong');$('questionCard').style.background=ok?'#d9f2ea':'#fce4de';state.answers.push({id:q._id,correct:ok,chosen});if(!ok)state.sessionErrors.push(q._id);const o=state.answers.filter(a=>a.correct).length,e=state.answers.filter(a=>!a.correct).length;$('okCount').textContent=o;$('errCount2').textContent=e;$('pctCount').textContent=Math.round(o/state.answers.length*100)+'%';$('nextBtn').disabled=false;$('progFill').style.width=((state.current+1)/state.questions.length*100)+'%';$('hintBtn').disabled=true;saveSession();}
+function nextQuestion(){state.current++;saveSession();if(state.current>=state.questions.length)finishTest();else renderQuestion();}
+function confirmExit(){showModal('Выйти из теста? Он сохранится в «Незавершённые», сможешь продолжить.','Выйти',()=>{clearInterval(state.timerId);state.timerId=null;saveSession();showScreen('home');});}
+
 function finishTest(){
-stopTimer();
-const total=state.answers.length;const ok=state.answers.filter(a=>a.correct).length;const err=total-ok;
-const pct=Math.round(ok/total*100);
-document.getElementById('resPercent').textContent=pct+'%';
-const grade=pct>=90?'excellent':pct>=70?'good':'bad';
-const gt=pct>=90?'Отлично! 🎉':pct>=70?'Хорошо 👍':'Надо повторить 📖';
-const gEl=document.getElementById('resGrade');gEl.textContent=gt;gEl.className='grade '+grade;
-const circ=document.getElementById('circleFg');
-const dash=377*(1-pct/100);
-circ.style.strokeDashoffset=dash;
-circ.style.stroke=pct>=70?'var(--green)':'var(--red)';
-document.getElementById('resOk').textContent=ok;document.getElementById('resErr').textContent=err;
-const sec=Math.floor((Date.now()-state.startTime)/1000);
-document.getElementById('resTime').textContent=Math.floor(sec/60)+':'+(sec%60).toString().padStart(2,'0');
-const themeMap={};
-state.answers.forEach(a=>{const q=RAW[a.id];if(!themeMap[q.t])themeMap[q.t]={ok:0,total:0};themeMap[q.t].total++;if(a.correct)themeMap[q.t].ok++});
-document.getElementById('themeStats').innerHTML=Object.entries(themeMap).map(([t,d])=>{const p=Math.round(d.ok/d.total*100);const cls=p>=90?'good':p>=70?'mid':'bad';return`<div class="theme-row"><div class="theme-name">${t}</div><div class="theme-pct ${cls}">${p}% (${d.ok}/${d.total})</div></div>`}).join('');
-const wrongs=state.answers.filter(a=>!a.correct);
-const errsEl=document.getElementById('errorsList');
-if(wrongs.length===0){errsEl.innerHTML='<div class="card" style="color:var(--green);font-weight:600">Ошибок нет! Идеально! 🏆</div>'}
-else{errsEl.innerHTML=wrongs.map(a=>{const q=RAW[a.id];return`<div class="error-item"><div class="error-q">${q.q}</div><div class="error-wrong">❌ Твой ответ: ${q.a[a.chosen]}</div><div class="error-right">✅ Правильно: ${q.a[q.c]}</div></div>`}).join('')}
-storage.lastResult={ok,err,total,date:Date.now()};
-const wrongIds=new Set(storage.errorIds||[]);
-state.answers.forEach(a=>{if(a.correct)wrongIds.delete(a.id);else wrongIds.add(a.id)});
-storage.errorIds=[...wrongIds];
-saveStorage(storage);
-document.getElementById('repeatResBtn').style.display=wrongs.length?'block':'none';
-clearSession();
-showScreen('results')
+  clearInterval(state.timerId);state.timerId=null;
+  const total=state.answers.length,ok=state.answers.filter(a=>a.correct).length,err=total-ok,pct=Math.round(ok/total*100);
+  $('resPercent').textContent=pct+'%';
+  const g=pct>=90?['excellent','Отлично! 🎉']:pct>=70?['good','Хорошо 👍']:['bad','Надо повторить 📖'];
+  $('resGrade').textContent=g[1];$('resGrade').className='grade '+g[0];
+  const circ=$('circleFg');circ.style.strokeDashoffset=377*(1-pct/100);circ.style.stroke=pct>=70?'var(--green)':'var(--red)';
+  $('resOk').textContent=ok;$('resErr').textContent=err;
+  const sec=Math.floor((Date.now()-state.startTime)/1000);
+  $('resTime').textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+  const themeMap={};state.answers.forEach(a=>{const q=RAW[a.id];if(!themeMap[q.t])themeMap[q.t]={ok:0,total:0};themeMap[q.t].total++;if(a.correct)themeMap[q.t].ok++;});
+  $('themeStats').innerHTML=Object.entries(themeMap).map(([t,d])=>{const p=Math.round(d.ok/d.total*100),cls=p>=90?'good':p>=70?'mid':'bad';return `<div class="theme-row"><div class="theme-name">${esc(t)}</div><div class="theme-pct ${cls}">${p}% (${d.ok}/${d.total})</div></div>`;}).join('');
+  const wrongs=state.answers.filter(a=>!a.correct);
+  $('errorsList').innerHTML=wrongs.length?wrongs.map(a=>{const q=RAW[a.id];return `<div class="error-item"><div class="error-q">${esc(q.q)}</div><div class="error-wrong">❌ Твой ответ: ${esc(q.a[a.chosen])}</div><div class="error-right">✅ Правильно: ${esc(q.a[q.c])}</div><div style="margin-top:6px;font-size:13px;color:var(--muted)">${esc(q.e||'')}</div></div>`;}).join(''):'<div class="card" style="text-align:center">Ошибок нет! Идеально! 🏆</div>';
+  storage.history.unshift({id:Date.now(),date:Date.now(),ok,err,total,pct,timeSec:sec,themeMap,hintCount:state.hintUsed.length,errors:wrongs.map(a=>({id:a.id,chosen:a.chosen,correct:RAW[a.id].c}))});
+  if(storage.history.length>200)storage.history=storage.history.slice(0,200);
+  const wrongIds=new Set(storage.errorIds||[]);state.answers.forEach(a=>a.correct?wrongIds.delete(a.id):wrongIds.add(a.id));storage.errorIds=[...wrongIds];
+  if(state.sessionId){storage.sessions=storage.sessions.filter(s=>s.id!==state.sessionId);state.sessionId=null;}
+  save();
+  $('repeatResBtn').style.display=wrongs.length?'block':'none';
+  showScreen('results');
 }
-function shareResult(){
-const lr=storage.lastResult;
-if(!lr)return;
-const pct=Math.round(lr.ok/lr.total*100);
-const text=`Мой результат теста: ${pct}% (${lr.ok}/${lr.total})`;
-if(navigator.share){navigator.share({title:'Результат теста',text:text})}else{showModal(text)}
+
+function renderHistory(){
+  const list=$('historyList');
+  if(!storage.history.length){list.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">Пока нет пройденных тестов</div>';return;}
+  list.innerHTML=storage.history.map((r,idx)=>{const pct=r.pct,color=pct>=90?'var(--green)':pct>=70?'#e0a458':'var(--red)',m=Math.floor(r.timeSec/60),s=r.timeSec%60,themes=Object.keys(r.themeMap||{}).slice(0,2).join(', ');return `<div class="history-item" onclick="showHistoryDetail(${idx})"><div class="history-head"><div class="history-pct" style="color:${color}">${pct}%</div><div style="font-size:13px;color:var(--muted)">${new Date(r.date).toLocaleString('ru')}</div></div><div class="history-meta"><span class="history-badge">✅ ${r.ok}</span><span class="history-badge" style="background:#fce4de;color:#c0392b">❌ ${r.err}</span><span class="history-badge">⏱ ${m}:${String(s).padStart(2,'0')}</span>${r.hintCount?`<span class="history-badge" style="background:#fff3e0;color:#b9770e">💡 ${r.hintCount}</span>`:''}</div><div class="history-meta" style="margin-top:6px">${esc(themes||'—')}</div></div>`;}).join('');
 }
+function showHistoryDetail(idx){
+  const r=storage.history[idx];if(!r)return;
+  const pct=r.pct,color=pct>=90?'var(--green)':pct>=70?'#e0a458':'var(--red)',m=Math.floor(r.timeSec/60),s=r.timeSec%60;
+  let themesHtml='';if(r.themeMap)themesHtml=Object.entries(r.themeMap).map(([t,d])=>{const p=Math.round(d.ok/d.total*100),cls=p>=90?'good':p>=70?'mid':'bad';return `<div class="theme-row"><div class="theme-name">${esc(t)}</div><div class="theme-pct ${cls}">${p}% (${d.ok}/${d.total})</div></div>`;}).join('');
+  let errorsHtml='';if(r.errors&&r.errors.length)errorsHtml=r.errors.map(e=>{const q=RAW[e.id];if(!q)return '';return `<div class="error-item"><div class="error-q">${esc(q.q)}</div><div class="error-wrong">❌ Твой ответ: ${esc(q.a[e.chosen])}</div><div class="error-right">✅ Правильно: ${esc(q.a[e.correct])}</div><div style="margin-top:6px;font-size:13px;color:var(--muted)">${esc(q.e||'')}</div></div>`;}).join('');else errorsHtml='<div class="card" style="text-align:center">Ошибок не было! 🏆</div>';
+  $('historyDetailContent').innerHTML=`<h1>Результат</h1><div class="sub">${new Date(r.date).toLocaleString('ru')}</div><div style="text-align:center;font-size:48px;font-weight:700;color:${color}">${pct}%</div><div class="stats-bar"><div>✅ <span class="stat-ok">${r.ok}</span></div><div>❌ <span class="stat-err">${r.err}</span></div><div>⏱ <span style="color:var(--primary-dark)">${m}:${String(s).padStart(2,'0')}</span></div></div>${r.hintCount?`<div class="card" style="text-align:center;font-size:13px">💡 Подсказок использовано: <b>${r.hintCount}</b></div>`:''}<h2>По темам</h2><div class="card">${themesHtml||'—'}</div><h2>Ошибки</h2><div>${errorsHtml}</div><button class="sec" onclick="showScreen('history')">← Назад к истории</button>`;
+  showScreen('historyDetail');
+}
+function clearHistory(){showModal('Очистить всю историю результатов?','Очистить',()=>{storage.history=[];save();renderHistory();});}
+
 function renderEditor(){
-const sel=document.getElementById('editorTheme');
-const themes=[...new Set(RAW.map(q=>q.t))];
-if(!sel.options.length){sel.innerHTML=themes.map(t=>`<option value="${t}">${t}</option>`).join('')}
-const theme=sel.value||themes[0];
-const search=(document.getElementById('editorSearch').value||'').toLowerCase();
-const list=document.getElementById('editorList');
-let items=RAW.map((q,i)=>({...q,_id:i})).filter(q=>q.t===theme);
-if(search)items=items.filter(q=>q.q.toLowerCase().includes(search));
-list.innerHTML=items.map(q=>`<div class="editor-item"><div class="editor-q">${q.q}</div><div class="editor-answers">${q.a.map((ans,ai)=>`<label><input type="radio" name="edit_${q._id}" value="${ai}" ${q.c===ai?'checked':''} onchange="setCorrect(${q._id}, ${ai})"> ${ans}</label>`).join('')}</div></div>`).join('')
+  const sel=$('editorTheme'),themes=[...new Set(RAW.map(q=>q.t))];
+  if(!sel.options.length)sel.innerHTML=themes.map(t=>`<option value="${t}">${t}</option>`).join('');
+  const theme=sel.value||themes[0],search=($('editorSearch').value||'').toLowerCase(),list=$('editorList');
+  let items=RAW.map((q,i)=>({...q,_id:i})).filter(q=>q.t===theme);
+  if(search)items=items.filter(q=>q.q.toLowerCase().includes(search));
+  list.innerHTML=items.map(q=>`<div class="editor-item"><div class="editor-q">${esc(q.q)}</div><div class="editor-answers">${q.a.map((ans,ai)=>`<label><input type="radio" name="ed_${q._id}" ${ai===q.c?'checked':''} onchange="setCorrect(${q._id},${ai})">${esc(ans)}</label>`).join('')}</div></div>`).join('');
 }
-function setCorrect(qid,ai){RAW[qid].c=ai;if(!storage.customCorrect)storage.customCorrect={};storage.customCorrect[qid]=ai;saveStorage(storage)}
-function resetAll(){
-showModal('Сбросить всю статистику, ошибки и правки ответов?','Сбросить');
-document.getElementById('modalOk').onclick=function(){storage={lastResult:null,errorIds:[],customCorrect:{},shuffle:false,session:null};saveStorage(storage);closeModal();renderHome();document.getElementById('modalOk').onclick=closeModal}
+function setCorrect(qid,ai){RAW[qid].c=ai;if(!storage.customCorrect)storage.customCorrect={};storage.customCorrect[qid]=ai;save();}
+function shareResult(){const h=storage.history;if(!h.length)return;const r=h[0],text=`Мой результат теста: ${r.pct}% (${r.ok}/${r.total})`;if(navigator.share)navigator.share({title:'Результат теста',text:text}).catch(()=>{});else showModal(text);}
+function repeatErrorsFromResult(){repeatErrors();}
+
+/* ---------- АЛГОРИТМЫ + ВИДЕО ---------- */
+const ALGOS=[
+  {
+    id:'injection',
+    title:'Инъекции (полный алгоритм)',
+    video:'https://vkvideo.ru/video_ext.php?oid=-229713591&id=456240066&hash=d9196270abe3540f28&hd=2',
+    steps:[
+      'Надеваю маску, обрабатываю руки гигиеническим способом кожным антисептиком.',
+      'Проверяю целостность упаковки шприца, срок годности лекарственного препарата и его внешний вид.',
+      'Вскрываю упаковку шприца, набираю препарат, вытесняю воздух из шприца.',
+      'Уточняю у пациента самочувствие и наличие аллергических реакций на препарат.',
+      'Обрабатываю место инъекции кожным антисептиком двукратно, даю высохнуть.',
+      'Делаю инъекцию (внутримышечно, подкожно или внутривенно — по назначению врача), соблюдая технику.',
+      'Извлекаю иглу, прикладываю стерильную салфетку к месту инъекции.',
+      'Помещаю использованный шприц в контейнер для медицинских отходов класса Б.',
+      'Обрабатываю руки гигиеническим способом кожным антисептиком.',
+      'Делаю запись о выполнении процедуры в медицинской документации.'
+    ]
+  },
+  {
+    id:'catheter',
+    title:'Уход за катетером Фолея (полный алгоритм)',
+    video:'https://vkvideo.ru/video_ext.php?oid=-210893810&id=456239030&hash=886d32b84308b1a264&hd=2',
+    steps:[
+      'Оцениваю состояние кожи промежности на наличие признаков инфекции (гиперемия, отёчность, мацерация кожи, гнойное отделяемое).',
+      'Убеждаюсь, что трубка катетера приклеена пластырем к бедру и не натянута.',
+      'Визуально оцениваю состояние системы «катетер — дренажный мешок», проверяю отсутствие скручивания трубок системы.',
+      'Убеждаюсь, что дренажный мешок прикреплён к кровати ниже её плоскости.',
+      'Уточняю у пациента его самочувствие после выполнения процедуры.',
+      'Убираю одноразовую впитывающую пеленку методом скручивания и помещаю в ёмкость для медицинских отходов класса А.',
+      'Опускаю лоток для дезинфекции методом полного погружения в маркированную ёмкость с дезраствором.',
+      'Обрабатываю рабочую поверхность манипуляционного стола дезинфицирующими салфетками.',
+      'Помещаю использованные дезинфицирующие салфетки в ёмкость для медицинских отходов класса А.',
+      'Обрабатываю руки гигиеническим способом кожным антисептиком.',
+      'Делаю запись о результатах выполнения процедуры в медицинской документации.'
+    ]
+  },
+  {
+    id:'cpr',
+    title:'Сердечно-лёгочная реанимация (полный алгоритм)',
+    video:'https://vkvideo.ru/video_ext.php?oid=-155256098&id=456239410&hash=526aec27598723d8c2&hd=2',
+    steps:[
+      'Убеждаюсь в безопасности для себя и пострадавшего, надеваю перчатки.',
+      'Проверяю сознание: окрик, встряхивание за плечи.',
+      'Позваю на помощь, вызываю скорую медицинскую помощь (103 или 112).',
+      'Обеспечиваю проходимость дыхательных путей: запрокидываю голову, выдвигаю нижнюю челюсть.',
+      'Проверяю дыхание (не более 10 секунд): смотрю, слушаю, ощущаю.',
+      'Проверяю пульс на сонной артерии (не более 10 секунд).',
+      'Начинаю компрессии грудной клетки: 30 надавливаний глубиной 5–6 см, частота 100–120 в минуту.',
+      'Делаю 2 вдоха «изо рта в рот» или через мешок Амбу.',
+      'Повторяю цикл 30:2 до приезда скорой или восстановления самостоятельного дыхания.',
+      'После восстановления дыхания придаю пострадавшему устойчивое боковое положение, контролирую состояние.'
+    ]
+  }
+];
+
+let algoHidden=false;
+
+function renderAlgoSelect(){
+  const sel=$('algoSelect');
+  if(!sel)return;
+  sel.innerHTML=ALGOS.map((a,i)=>`<option value="${i}">${esc(a.title)}</option>`).join('');
 }
+
+function videoEmbed(url){
+  if(!url)return '';
+  if(/vkvideo\.ru\/video_ext\.php/.test(url)){
+    return `<div class="algo-video"><iframe src="${esc(url)}" allowfullscreen></iframe></div>`;
+  }
+  const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+  if(yt)return `<div class="algo-video"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe></div>`;
+  const rt=url.match(/rutube\.ru\/video\/([\w-]+)/);
+  if(rt)return `<div class="algo-video"><iframe src="https://rutube.ru/play/embed/${rt[1]}" allowfullscreen></iframe></div>`;
+  return `<div class="algo-video"><video controls src="${esc(url)}"></video></div>`;
+}
+
+function renderAlgo(){
+  const sel=$('algoSelect');
+  if(!sel)return;
+  if(!sel.options.length)renderAlgoSelect();
+  const idx=+sel.value||0;
+  const a=ALGOS[idx];
+  const box=$('algoContent');
+  if(!a){box.innerHTML='';return;}
+  box.innerHTML=`
+    ${videoEmbed(a.video)}
+    <div class="algo-controls">
+      <button class="sec" onclick="toggleAlgoSteps()">${algoHidden?'👁 Показать шаги':'🙈 Скрыть шаги'}</button>
+      <button class="warn" onclick="algoHidden=false;renderAlgo()">🔄 Сбросить</button>
+    </div>
+    ${a.steps.map((s,i)=>`
+      <div class="algo-step">
+        <div class="algo-num">${i+1}</div>
+        <div class="algo-text ${algoHidden?'blur':''}" onclick="this.classList.remove('blur')">${esc(s)}</div>
+      </div>
+    `).join('')}
+  `;
+}
+function toggleAlgoSteps(){algoHidden=!algoHidden;renderAlgo();}
+
+renderAlgoSelect();
 renderHome();
 </script>
 </body>
