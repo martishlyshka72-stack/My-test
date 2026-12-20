@@ -131,6 +131,7 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
   <button class="sec" onclick="showScreen('editor')">✏️ Редактор ответов</button>
   <button class="sec" onclick="showScreen('history')">📊 История результатов</button>
   <button class="sec" onclick="showScreen('algos')">📚 Алгоритмы (заучивание)</button>
+ <button class="sec" onclick="showScreen('game')">🐤 Поиграть (Flappy Bird)</button>
   <button class="sec" id="shuffleBtn" onclick="toggleShuffle()">🔀 Перемешать: выкл</button>
   <button class="danger" onclick="resetAll()">🗑 Сбросить всё</button>
 </div>
@@ -197,6 +198,16 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
   <div class="sub">Заучивание + видео</div>
   <select id="algoSelect" onchange="renderAlgo()"></select>
   <div id="algoContent"></div>
+</div>
+  <div id="game" class="screen">
+  <div class="back-link" onclick="showScreen('home')">← Назад</div>
+  <h1>🐤 Flappy Bird</h1>
+  <div class="sub">Нажимай на экран — птичка летит вверх</div>
+  <canvas id="flappy" width="360" height="520" style="width:100%;max-width:360px;display:block;margin:0 auto;border-radius:18px;box-shadow:0 8px 28px rgba(0,0,0,.35);background:#7ed6c8;touch-action:none;"></canvas>
+  <div style="text-align:center;margin-top:12px;font-weight:800;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.6)">
+    Счёт: <span id="flappyScore">0</span> · Рекорд: <span id="flappyBest">0</span>
+  </div>
+  <button class="sec" onclick="resetFlappy()">🔄 Начать заново</button>
 </div>
 <div class="modal-overlay" id="modal">
   <div class="modal">
@@ -804,6 +815,149 @@ function renderAlgo(){
   `;
 }
 function toggleAlgoSteps(){algoHidden=!algoHidden;renderAlgo();}
+  /* ---------- FLAPPY BIRD ---------- */
+let flappyGame = null;
+function resetFlappy(){
+  if(flappyGame) flappyGame.start();
+  else startFlappy();
+}
+function startFlappy(){
+  const canvas = document.getElementById('flappy');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const bird = {x:90, y:H/2, r:14, vy:0};
+  const gravity = 0.45;
+  const jump = -7.5;
+  let pipes = [];
+  let score = 0;
+  let best = +(localStorage.getItem('flappyBest') || 0);
+  let running = true;
+  let frame = 0;
+  const groundH = 70;
+  const pipeW = 54;
+  const gap = 140;
+  const speed = 2.4;
+  function reset(){
+    bird.y = H/2; bird.vy = 0;
+    pipes = []; score = 0; running = true; frame = 0;
+    document.getElementById('flappyScore').textContent = 0;
+    document.getElementById('flappyBest').textContent = best;
+    spawnPipe();
+  }
+  function spawnPipe(){
+    const top = 60 + Math.random() * (H - groundH - gap - 120);
+    pipes.push({x: W + 20, top, passed:false});
+  }
+  function update(){
+    frame++;
+    bird.vy += gravity;
+    bird.y += bird.vy;
+    if(bird.y - bird.r < 0){ bird.y = bird.r; bird.vy = 0; }
+    if(bird.y + bird.r > H - groundH){ gameOver(); return; }
+    pipes.forEach(p => p.x -= speed);
+    if(pipes.length && pipes[0].x + pipeW < -20) pipes.shift();
+    const last = pipes[pipes.length - 1];
+    if(last && last.x < W - 180) spawnPipe();
+    for(const p of pipes){
+      if(!p.passed && p.x + pipeW < bird.x){
+        p.passed = true;
+        score++;
+        document.getElementById('flappyScore').textContent = score;
+      }
+      const inPipeX = bird.x + bird.r > p.x && bird.x - bird.r < p.x + pipeW;
+      const hitTop = bird.y - bird.r < p.top;
+      const hitBottom = bird.y + bird.r > p.top + gap;
+      if(inPipeX && (hitTop || hitBottom)){ gameOver(); return; }
+    }
+  }
+  function draw(){
+    ctx.fillStyle = '#7ed6c8';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.beginPath();
+    ctx.arc((frame*0.4)%W, 90, 26, 0, Math.PI*2);
+    ctx.arc(((frame*0.4)%W)+30, 90, 20, 0, Math.PI*2);
+    ctx.fill();
+    pipes.forEach(p => {
+      ctx.fillStyle = '#3a9683';
+      ctx.fillRect(p.x, 0, pipeW, p.top);
+      ctx.fillRect(p.x, p.top + gap, pipeW, H - groundH - (p.top + gap));
+      ctx.fillStyle = '#2e7d6b';
+      ctx.fillRect(p.x - 4, p.top - 18, pipeW + 8, 18);
+      ctx.fillRect(p.x - 4, p.top + gap, pipeW + 8, 18);
+    });
+    ctx.fillStyle = '#c9a36a';
+    ctx.fillRect(0, H - groundH, W, groundH);
+    ctx.fillStyle = '#a8854f';
+    ctx.fillRect(0, H - groundH, W, 8);
+    ctx.save();
+    ctx.translate(bird.x, bird.y);
+    ctx.rotate(Math.max(-0.5, Math.min(1.2, bird.vy / 10)));
+    ctx.fillStyle = '#ffd93b';
+    ctx.beginPath();
+    ctx.arc(0, 0, bird.r, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(5, -4, 5, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(7, -4, 2, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#f08a3c';
+    ctx.beginPath();
+    ctx.moveTo(12, 2);
+    ctx.lineTo(22, 6);
+    ctx.lineTo(12, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    if(!running){
+      ctx.fillStyle = 'rgba(0,0,0,.45)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('Игра окончена', W/2, H/2 - 20);
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('Нажми, чтобы начать заново', W/2, H/2 + 16);
+    }
+  }
+  function loop(){
+    if(running) update();
+    draw();
+    requestAnimationFrame(loop);
+  }
+  function gameOver(){
+    running = false;
+    if(score > best){
+      best = score;
+      localStorage.setItem('flappyBest', best);
+      document.getElementById('flappyBest').textContent = best;
+    }
+  }
+  function jumpHandler(e){
+    e.preventDefault();
+    if(!running){ reset(); return; }
+    bird.vy = jump;
+  }
+  canvas.addEventListener('pointerdown', jumpHandler);
+  document.addEventListener('keydown', function onKey(e){
+    if(e.code === 'Space' && document.getElementById('game').classList.contains('active')){
+      e.preventDefault(); jumpHandler(e);
+    }
+  });
+  reset();
+  loop();
+  flappyGame = { start: reset };
+}
+const _origShowScreen = showScreen;
+showScreen = function(name){
+  _origShowScreen(name);
+  if(name === 'game' && !flappyGame) startFlappy();
+};
 renderAlgoSelect();
 renderHome();
 </script>
