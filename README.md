@@ -103,7 +103,6 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
 #questionCard .answer{color:#1f2d28 !important}
 #home h1,#home h2{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.75)}
 #home .sub{color:rgba(255,255,255,.92);text-shadow:0 1px 4px rgba(0,0,0,.65)}
-
 /* АЛГОРИТМЫ — сплошной текст на белом фоне */
 .algo-textbox{
   background:#fff;color:var(--text);border-radius:14px;padding:16px;
@@ -118,7 +117,6 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
 </style>
 </head>
 <body>
-
 <div id="home" class="screen active">
   <h1>📋 Тесты — Сестринское дело</h1>
   <div class="sub">Итоговая аттестация · <span id="totalCount"></span> вопросов</div>
@@ -136,7 +134,6 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
   <button class="sec" id="shuffleBtn" onclick="toggleShuffle()">🔀 Перемешать: выкл</button>
   <button class="danger" onclick="resetAll()">🗑 Сбросить всё</button>
 </div>
-
 <div id="quiz" class="screen">
   <div class="back-link" onclick="confirmExit()">← Выйти</div>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
@@ -158,7 +155,6 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
   <button class="hint-btn" id="hintBtn" onclick="useHint()">💡 Подсказать ответ</button>
   <button id="nextBtn" onclick="nextQuestion()" disabled>Дальше →</button>
 </div>
-
 <div id="results" class="screen">
   <h1>Результат</h1>
   <div class="circle-wrap"><svg class="circle"><circle class="bg" cx="70" cy="70" r="60"/><circle class="fg" id="circleFg" cx="70" cy="70" r="60" stroke-dasharray="377" stroke-dashoffset="377"/></svg></div>
@@ -177,7 +173,6 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
   <button class="sec" onclick="shareResult()">📤 Поделиться результатом</button>
   <button class="sec" onclick="showScreen('home')">🏠 На главную</button>
 </div>
-
 <div id="history" class="screen">
   <div class="back-link" onclick="showScreen('home')">← Назад</div>
   <h1>📊 История результатов</h1>
@@ -185,21 +180,17 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
   <div id="historyList"></div>
   <button class="sec" onclick="clearHistory()">🗑 Очистить историю</button>
 </div>
-
 <div id="historyDetail" class="screen">
   <div class="back-link" onclick="showScreen('history')">← Назад к истории</div>
   <div id="historyDetailContent"></div>
 </div>
-
 <div id="editor" class="screen">
-  <div class="back-link" <div id="editor" class="screen">
   <div class="back-link" onclick="showScreen('home')">← Назад</div>
   <h1>✏️ Редактор ответов</h1>
   <div class="sub">Все вопросы подряд · поиск по тексту</div>
   <input class="search-box" id="editorSearch" placeholder="🔍 Поиск по вопросу..." oninput="renderEditor()">
   <div id="editorList"></div>
 </div>
-
 <div id="algos" class="screen">
   <div class="back-link" onclick="showScreen('home')">← Назад</div>
   <h1>📚 Алгоритмы</h1>
@@ -207,14 +198,12 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
   <select id="algoSelect" onchange="renderAlgo()"></select>
   <div id="algoContent"></div>
 </div>
-
 <div class="modal-overlay" id="modal">
   <div class="modal">
     <p id="modalText"></p>
     <button id="modalOk" onclick="closeModal()">ОК</button>
   </div>
 </div>
-
 <script>
 const RAW=[
 {t:"Акушерство",q:"оценка новорожденного по шкале апгар проводится",a:["перед переводом из родового блока","на 10 минуте жизни","на 1-ой и 5-ой минутах жизни","перед выпиской из родильного дома"],c:2,e:"Шкала Апгар — на 1-й и 5-й минутах."},
@@ -578,11 +567,9 @@ if(storage.session&&storage.session.questions&&storage.session.questions.length)
 function save(){try{localStorage.setItem('quiz348_v3',JSON.stringify(storage))}catch(e){}}
 save();
 for(const id in storage.customCorrect){if(RAW[id])RAW[id].c=storage.customCorrect[id];}
-
 const $=id=>document.getElementById(id);
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));}
 let state={questions:[],current:0,answers:[],sessionErrors:[],startTime:0,timerId:null,hintUsed:[],sessionId:null,theme:''};
-
 function closeModal(){$('modal').classList.remove('show');}
 function showModal(text,okText,cb){$('modalText').textContent=text;$('modalOk').textContent=okText||'ОК';$('modalOk').onclick=()=>{closeModal();if(cb)cb();};$('modal').classList.add('show');}
 function showScreen(name){
@@ -594,7 +581,6 @@ function showScreen(name){
   if(name==='history')renderHistory();
   if(name==='algos'){renderAlgoSelect();renderAlgo();}
 }
-
 function renderHome(){
   $('totalCount').textContent=RAW.length;
   const themes=[...new Set(RAW.map(q=>q.t))];
@@ -613,15 +599,13 @@ function renderHome(){
     }).join('');
   }else{wrap.style.display='none';list.innerHTML='';}
 }
-
 function toggleShuffle(){storage.shuffle=!storage.shuffle;save();renderHome();}
 function resetAll(){showModal('Сбросить всю историю, ошибки, незавершённые тесты и правки ответов?','Сбросить',()=>{storage={history:[],errorIds:[],customCorrect:{},shuffle:false,sessions:[]};save();renderHome();});}
-
 function saveSession(){
   if(!state.questions||!state.questions.length)return;
   let rec=storage.sessions.find(s=>s.id===state.sessionId);
   if(!rec){rec={id:'s_'+Date.now(),date:Date.now(),theme:state.theme||'Смешанный тест',total:state.questions.length};storage.sessions.unshift(rec);state.sessionId=rec.id;}
-  rec.questions=state.questions.map(q=>q._id);rec.current=state.current;rec.answers=state.answers;rec.sessionErrors=state.sessionErrors;rec.startTime=state.startTime;rec.date=Date.now();rec.total=state.questions.length;rec.theme=state.theme||'Смешанный тест';save();
+rec.questions=state.questions.map(q=>q._id);rec.current=state.current;rec.answers=state.answers;rec.sessionErrors=state.sessionErrors;rec.startTime=state.startTime;rec.date=Date.now();rec.total=state.questions.length;rec.theme=state.theme||'Смешанный тест';save();
 }
 function removeSession(id){storage.sessions=storage.sessions.filter(s=>s.id!==id);save();renderHome();}
 function resumeSessionById(id){
@@ -631,14 +615,11 @@ function resumeSessionById(id){
   state={questions:pool,current:Math.min(s.current||0,pool.length-1),answers:s.answers||[],sessionErrors:s.sessionErrors||[],startTime:s.startTime||Date.now(),timerId:null,hintUsed:[],sessionId:s.id,theme:s.theme};
   showScreen('quiz');startTimer();renderQuestion();
 }
-
 function shuffleArr(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
 function startTest(){const theme=$('themeSelect').value;let pool=theme==='all'?[...RAW]:RAW.filter(q=>q.t===theme);pool=pool.map(q=>({...q,_id:RAW.indexOf(q)}));if(storage.shuffle)pool=shuffleArr(pool);startWithQuestions(pool,theme==='all'?'Все вопросы':theme);}
 function repeatErrors(){const ids=(storage.errorIds||[]).filter(id=>RAW[id]);if(!ids.length){showModal('Ошибок нет! 🎉');return;}let pool=ids.map(id=>({...RAW[id],_id:id}));if(storage.shuffle)pool=shuffleArr(pool);startWithQuestions(pool,'Повтор ошибок');}
 function startWithQuestions(pool,themeName){if(!pool.length){showModal('Нет вопросов');return;}state={questions:pool,current:0,answers:[],sessionErrors:[],startTime:Date.now(),timerId:null,hintUsed:[],sessionId:'s_'+Date.now(),theme:themeName||'Смешанный тест'};saveSession();showScreen('quiz');startTimer();renderQuestion();}
-
 function startTimer(){if(state.timerId)clearInterval(state.timerId);state.timerId=setInterval(()=>{const sec=Math.floor((Date.now()-state.startTime)/1000);$('timer').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');},1000);}
-
 function renderQuestion(){
   const q=state.questions[state.current],total=state.questions.length,idx=state.current;
   $('progText').textContent=`Вопрос ${idx+1} из ${total}`;
@@ -659,7 +640,6 @@ function useHint(){const q=state.questions[state.current];const labels=document.
 function selectAnswer(chosen){const q=state.questions[state.current],ok=chosen===q.c;const labels=document.querySelectorAll('#answersWrap .answer');labels.forEach(l=>{l.classList.add('disabled');l.classList.remove('hint');});labels[q.c].classList.add('correct');if(!ok)labels[chosen].classList.add('wrong');$('questionCard').style.background=ok?'#d9f2ea':'#fce4de';state.answers.push({id:q._id,correct:ok,chosen});if(!ok)state.sessionErrors.push(q._id);const o=state.answers.filter(a=>a.correct).length,e=state.answers.filter(a=>!a.correct).length;$('okCount').textContent=o;$('errCount2').textContent=e;$('pctCount').textContent=Math.round(o/state.answers.length*100)+'%';$('nextBtn').disabled=false;$('progFill').style.width=((state.current+1)/state.questions.length*100)+'%';$('hintBtn').disabled=true;saveSession();}
 function nextQuestion(){state.current++;saveSession();if(state.current>=state.questions.length)finishTest();else renderQuestion();}
 function confirmExit(){showModal('Выйти из теста? Он сохранится в «Незавершённые», сможешь продолжить.','Выйти',()=>{clearInterval(state.timerId);state.timerId=null;saveSession();showScreen('home');});}
-
 function finishTest(){
   clearInterval(state.timerId);state.timerId=null;
   const total=state.answers.length,ok=state.answers.filter(a=>a.correct).length,err=total-ok,pct=Math.round(ok/total*100);
@@ -674,7 +654,7 @@ function finishTest(){
   $('themeStats').innerHTML=Object.entries(themeMap).map(([t,d])=>{const p=Math.round(d.ok/d.total*100),cls=p>=90?'good':p>=70?'mid':'bad';return `<div class="theme-row"><div class="theme-name">${esc(t)}</div><div class="theme-pct ${cls}">${p}% (${d.ok}/${d.total})</div></div>`;}).join('');
   const wrongs=state.answers.filter(a=>!a.correct);
   $('errorsList').innerHTML=wrongs.length?wrongs.map(a=>{const q=RAW[a.id];return `<div class="error-item"><div class="error-q">${esc(q.q)}</div><div class="error-wrong">❌ Твой ответ: ${esc(q.a[a.chosen])}</div><div class="error-right">✅ Правильно: ${esc(q.a[q.c])}</div><div style="margin-top:6px;font-size:13px;color:var(--muted)">${esc(q.e||'')}</div></div>`;}).join(''):'<div class="card" style="text-align:center">Ошибок нет! Идеально! 🏆</div>';
-  storage.history.unshift({id:Date.now(),date:Date.now(),ok,err,total,pct,timeSec:sec,themeMap,hintCount:state.hintUsed.length,errors:wrongs.map(a=>({id:a.id,chosen:a.chosen,correct:RAW[a.id].c}))});
+storage.history.unshift({id:Date.now(),date:Date.now(),ok,err,total,pct,timeSec:sec,themeMap,hintCount:state.hintUsed.length,errors:wrongs.map(a=>({id:a.id,chosen:a.chosen,correct:RAW[a.id].c}))});
   if(storage.history.length>200)storage.history=storage.history.slice(0,200);
   const wrongIds=new Set(storage.errorIds||[]);state.answers.forEach(a=>a.correct?wrongIds.delete(a.id):wrongIds.add(a.id));storage.errorIds=[...wrongIds];
   if(state.sessionId){storage.sessions=storage.sessions.filter(s=>s.id!==state.sessionId);state.sessionId=null;}
@@ -682,7 +662,6 @@ function finishTest(){
   $('repeatResBtn').style.display=wrongs.length?'block':'none';
   showScreen('results');
 }
-
 function renderHistory(){
   const list=$('historyList');
   if(!storage.history.length){list.innerHTML='<div class="card" style="text-align:center;color:var(--muted)">Пока нет пройденных тестов</div>';return;}
@@ -697,19 +676,15 @@ function showHistoryDetail(idx){
   showScreen('historyDetail');
 }
 function clearHistory(){showModal('Очистить всю историю результатов?','Очистить',()=>{storage.history=[];save();renderHistory();});}
-
 function renderEditor(){
   const search = ($('editorSearch').value || '').toLowerCase();
   const list = $('editorList');
-
   let items = RAW.map((q,i)=>({...q, _id:i}));
   if(search) items = items.filter(q => q.q.toLowerCase().includes(search));
-
   if(!items.length){
     list.innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">Ничего не найдено</div>';
     return;
   }
-
   list.innerHTML = items.map(q => `
     <div class="editor-item">
       <div class="editor-q">
@@ -729,7 +704,6 @@ function renderEditor(){
 function setCorrect(qid,ai){RAW[qid].c=ai;if(!storage.customCorrect)storage.customCorrect={};storage.customCorrect[qid]=ai;save();}
 function shareResult(){const h=storage.history;if(!h.length)return;const r=h[0],text=`Мой результат теста: ${r.pct}% (${r.ok}/${r.total})`;if(navigator.share)navigator.share({title:'Результат теста',text:text}).catch(()=>{});else showModal(text);}
 function repeatErrorsFromResult(){repeatErrors();}
-
 /* ---------- АЛГОРИТМЫ + ВИДЕО ---------- */
 const ALGOS=[
   {
@@ -795,15 +769,12 @@ const ALGOS=[
 `Убеждаюсь в отсутствии опасности и при необходимости обеспечиваю безопасные условия для оказания помощи. Громко обращаюсь к пострадавшему: «Вам нужна помощь?» — оцениваю наличие сознания. Призываю на помощь: «Помогите, человеку плохо!» Оцениваю наличие нормального дыхания в течение 10 секунд, отсчитывая секунды вслух. Вызываю скорую медицинскую помощь и сообщаю: факт вызова бригады, место (адрес) происшествия, количество пострадавших, пол, примерный возраст, состояние пострадавшего, объём оказываемой помощи. Отсчитываю компрессии вслух. Слежу за критериями выполнения базовой СЛР: адекватная глубина компрессий 5–6 см (не менее 80%), адекватное положение рук при компрессиях (не менее 80%), полное расправление грудной клетки после каждой компрессии (не менее 80%), адекватная частота компрессий 100–120 в минуту (не менее 80%), адекватный объём вдохов искусственного дыхания (не менее 80%).`
   }
 ];
-
 let algoHidden=false;
-
 function renderAlgoSelect(){
   const sel=$('algoSelect');
   if(!sel)return;
   sel.innerHTML=ALGOS.map((a,i)=>`<option value="${i}">${esc(a.title)}</option>`).join('');
 }
-
 function videoEmbed(url){
   if(!url)return '';
   if(/vkvideo\.ru\/video_ext\.php/.test(url)){
@@ -815,7 +786,6 @@ function videoEmbed(url){
   if(rt)return `<div class="algo-video"><iframe src="https://rutube.ru/play/embed/${rt[1]}" allowfullscreen></iframe></div>`;
   return `<div class="algo-video"><video controls src="${esc(url)}"></video></div>`;
 }
-
 function renderAlgo(){
   const sel=$('algoSelect');
   if(!sel)return;
@@ -830,11 +800,10 @@ function renderAlgo(){
       <button class="sec" onclick="toggleAlgoSteps()">${algoHidden?'👁 Показать текст':'🙈 Скрыть текст'}</button>
       <button class="warn" onclick="algoHidden=false;renderAlgo()">🔄 Сбросить</button>
     </div>
-    <div class="algo-textbox ${algoHidden?'blur':''}" onclick="this.classList.remove('blur')">${esc(a.text)}</div>
+        <div class="algo-textbox ${algoHidden?'blur':''}" onclick="this.classList.remove('blur')">${esc(a.text)}</div>
   `;
 }
 function toggleAlgoSteps(){algoHidden=!algoHidden;renderAlgo();}
-
 renderAlgoSelect();
 renderHome();
 </script>
