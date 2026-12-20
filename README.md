@@ -192,10 +192,10 @@ svg.circle .fg{stroke:var(--primary);transition:stroke-dashoffset .6s}
 </div>
 
 <div id="editor" class="screen">
+  <div class="back-link" <div id="editor" class="screen">
   <div class="back-link" onclick="showScreen('home')">← Назад</div>
   <h1>✏️ Редактор ответов</h1>
-  <div class="sub">Отметь правильный вариант — сохранится автоматически</div>
-  <select id="editorTheme" onchange="renderEditor()"></select>
+  <div class="sub">Все вопросы подряд · поиск по тексту</div>
   <input class="search-box" id="editorSearch" placeholder="🔍 Поиск по вопросу..." oninput="renderEditor()">
   <div id="editorList"></div>
 </div>
@@ -699,12 +699,32 @@ function showHistoryDetail(idx){
 function clearHistory(){showModal('Очистить всю историю результатов?','Очистить',()=>{storage.history=[];save();renderHistory();});}
 
 function renderEditor(){
-  const sel=$('editorTheme'),themes=[...new Set(RAW.map(q=>q.t))];
-  if(!sel.options.length)sel.innerHTML=themes.map(t=>`<option value="${t}">${t}</option>`).join('');
-  const theme=sel.value||themes[0],search=($('editorSearch').value||'').toLowerCase(),list=$('editorList');
-  let items=RAW.map((q,i)=>({...q,_id:i})).filter(q=>q.t===theme);
-  if(search)items=items.filter(q=>q.q.toLowerCase().includes(search));
-  list.innerHTML=items.map(q=>`<div class="editor-item"><div class="editor-q">${esc(q.q)}</div><div class="editor-answers">${q.a.map((ans,ai)=>`<label><input type="radio" name="ed_${q._id}" ${ai===q.c?'checked':''} onchange="setCorrect(${q._id},${ai})">${esc(ans)}</label>`).join('')}</div></div>`).join('');
+  const search = ($('editorSearch').value || '').toLowerCase();
+  const list = $('editorList');
+
+  let items = RAW.map((q,i)=>({...q, _id:i}));
+  if(search) items = items.filter(q => q.q.toLowerCase().includes(search));
+
+  if(!items.length){
+    list.innerHTML = '<div class="card" style="text-align:center;color:var(--muted)">Ничего не найдено</div>';
+    return;
+  }
+
+  list.innerHTML = items.map(q => `
+    <div class="editor-item">
+      <div class="editor-q">
+        <span style="font-size:11px;color:var(--muted);font-weight:700">№${q._id+1} · ${esc(q.t)}</span><br>
+        ${esc(q.q)}
+      </div>
+      <div class="editor-answers">
+        ${q.a.map((ans,ai)=>`
+          <label>
+            <input type="radio" name="ed_${q._id}" ${ai===q.c?'checked':''} onchange="setCorrect(${q._id},${ai})">
+            ${esc(ans)}
+          </label>`).join('')}
+      </div>
+    </div>
+  `).join('');
 }
 function setCorrect(qid,ai){RAW[qid].c=ai;if(!storage.customCorrect)storage.customCorrect={};storage.customCorrect[qid]=ai;save();}
 function shareResult(){const h=storage.history;if(!h.length)return;const r=h[0],text=`Мой результат теста: ${r.pct}% (${r.ok}/${r.total})`;if(navigator.share)navigator.share({title:'Результат теста',text:text}).catch(()=>{});else showModal(text);}
